@@ -13,7 +13,7 @@ const links: { label: string; route: Route }[] = [
 export function AnnouncementBar() {
   return (
     <div className="bg-clix-purple px-4 py-2 text-center text-[11px] font-semibold text-white md:text-[13px]">
-      Fast delivery across Jordan
+      Same-day delivery
       <span className="mx-2 opacity-50">·</span>
       <span className="opacity-90">Cash on delivery or CliQ</span>
       <span className="mx-2 hidden opacity-50 md:inline">·</span>

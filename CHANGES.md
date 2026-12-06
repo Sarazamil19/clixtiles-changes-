@@ -2,6 +2,15 @@
 
 Files to copy into Figma Make. Every path matches the project exactly: create (or replace) the file at the same path and paste its contents.
 
+## Update 5 — hero redesign, same-day delivery
+
+### Changed files (replace the whole file)
+
+- `src/app/components/sections/Hero.tsx` — the photo and the text now read as one picture (matching background, faded edges, no line). Headline “Imagine it. Click it.” with “Click it.” in yellow, and “WHERE KIDS CAN PLAY AND LEARN” under it. Girl in the middle; on desktop the text sits on the left wall of the photo.
+- `src/app/components/Header.tsx` — the top bar now reads “Same-day delivery · Cash on delivery or CliQ”.
+
+---
+
 ## Update 4 — new hero, full product galleries, mini-set sale, trust icons, reel covers
 
 Photos load straight from this repo on GitHub, so you don't need to copy any images into Figma Make. Only the code files below need copying.
