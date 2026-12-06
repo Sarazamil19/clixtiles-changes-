@@ -1,0 +1,93 @@
+/*
+ * Clix-Tiles brand theme
+ * Palette from the brand sheet: orange #FAAE46 · green #A7CC5F · purple #9580BA · red #E93D56
+ * Base: warm beige. Surfaces: white. No navy anywhere.
+ */
+:root {
+  --clix-base: #fbf3ea;
+  --clix-white: #ffffff;
+  --clix-ink: #3d3631;
+  --clix-muted: #7d726a;
+  --clix-line: #eddcc9;
+
+  --clix-purple: #9580ba;
+  --clix-purple-dark: #7f69a8;
+  --clix-purple-tint: #ccc8e4;
+  --clix-green: #a7cc5f;
+  --clix-green-tint: #dce4b3;
+  --clix-orange: #faae46;
+  --clix-orange-tint: #f9dcc4;
+  --clix-red: #e93d56;
+  --clix-red-tint: #e4b6c3;
+  --clix-blue: #4a9ed6; /* logo icon only */
+  --clix-whatsapp: #1fa855;
+}
+
+@theme inline {
+  --color-clix-base: var(--clix-base);
+  --color-clix-white: var(--clix-white);
+  --color-clix-ink: var(--clix-ink);
+  --color-clix-muted: var(--clix-muted);
+  --color-clix-line: var(--clix-line);
+  --color-clix-purple: var(--clix-purple);
+  --color-clix-purple-dark: var(--clix-purple-dark);
+  --color-clix-purple-tint: var(--clix-purple-tint);
+  --color-clix-green: var(--clix-green);
+  --color-clix-green-tint: var(--clix-green-tint);
+  --color-clix-orange: var(--clix-orange);
+  --color-clix-orange-tint: var(--clix-orange-tint);
+  --color-clix-red: var(--clix-red);
+  --color-clix-red-tint: var(--clix-red-tint);
+  --color-clix-whatsapp: var(--clix-whatsapp);
+
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-logo: 'Nunito', 'Manrope', ui-rounded, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--clix-base);
+    color: var(--clix-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--clix-purple);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--clix-purple);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

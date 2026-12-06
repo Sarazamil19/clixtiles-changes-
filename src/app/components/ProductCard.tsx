@@ -1,0 +1,41 @@
+import { ImageWithFallback } from './figma/ImageWithFallback'
+import { img } from '../data/images'
+import { formatPrice, type Product } from '../data/products'
+import { useStore } from '../store'
+
+export function ProductCard({ product, className = '', tall = false }: { product: Product; className?: string; tall?: boolean }) {
+  const { go } = useStore()
+  const open = () => go({ page: 'product', id: product.id })
+
+  return (
+    <article className={`group flex flex-col ${className}`}>
+      <button onClick={open} className={`relative block w-full overflow-hidden rounded-2xl ${product.packshot ? 'bg-white' : 'bg-clix-orange-tint/40'} ${tall ? 'aspect-[4/5]' : 'aspect-[6/7] md:aspect-[17/20]'}`} aria-label={`View ${product.name}`}>
+        <ImageWithFallback
+          src={img(product.image)}
+          alt={product.name}
+          className={`h-full w-full transition duration-500 group-hover:scale-[1.03] ${product.packshot ? 'object-contain p-3 md:p-6' : 'object-cover'}`}
+        />
+        {product.badge && (
+          <span className="absolute top-2.5 left-2.5 rounded-full bg-clix-base px-2.5 py-1 text-[11px] font-bold text-clix-purple md:top-4 md:left-4 md:bg-white md:px-3 md:py-1.5 md:text-xs">
+            {product.badge}
+          </span>
+        )}
+      </button>
+
+      <div className="mt-2.5 md:mt-3.5">
+        <div className="flex flex-col md:flex-row md:items-baseline md:justify-between md:gap-3">
+          <h3 className="text-base font-bold tracking-tight md:text-[21px]">
+            <button onClick={open} className="text-left">
+              {product.name}
+            </button>
+          </h3>
+          <p className="order-last text-base font-bold text-clix-purple md:order-none md:text-[21px] md:text-clix-ink">{formatPrice(product.price)}</p>
+        </div>
+        <p className="mt-0.5 text-xs text-clix-muted md:mt-1.5 md:text-[15px]">{product.meta}</p>
+        <button onClick={open} className="mt-2 hidden text-sm font-bold text-clix-purple underline underline-offset-4 md:block">
+          Discover set
+        </button>
+      </div>
+    </article>
+  )
+}

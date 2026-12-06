@@ -1,0 +1,135 @@
+import type { ImageKey } from './images'
+
+export type ProductCategory = 'building' | 'mini'
+export type ProductTag = 'ball-run' | 'car-track' | 'new'
+
+export type Product = {
+  id: string
+  name: string
+  price: number // JD — ⚠️ placeholder prices, confirm before launch
+  category: ProductCategory
+  tags: ProductTag[]
+  badge?: string
+  /** Short line under the name on cards */
+  meta: string
+  /** Main card image + whether it is a white-background packshot (shown uncropped) */
+  image: ImageKey
+  packshot: boolean
+  gallery: ImageKey[]
+  description: string
+  facts: { value: string; label: string }[]
+  inside: string
+}
+
+export const products: Product[] = [
+  {
+    id: 'infinity-105',
+    name: '105 Infinity Set',
+    price: 75,
+    category: 'building',
+    tags: [],
+    badge: 'Bestseller',
+    meta: '105 pieces · Letters & numbers · 3+ yrs',
+    image: 'box105',
+    packshot: true,
+    gallery: ['box105', 'hexagons', 'inside105', 'lettersHand', 'balloon'],
+    description:
+      'Our signature set: 105 premium magnetic tiles including letters and numbers. Build castles, rockets and hot-air balloons — then spell your name. Designed for open-ended, screen-free play that grows problem-solving, engineering and fine-motor skills.',
+    facts: [
+      { value: '105', label: 'pieces' },
+      { value: 'A–Z', label: '& 0–9' },
+      { value: '3+', label: 'years' },
+      { value: 'Free', label: 'idea booklet' },
+    ],
+    inside:
+      '32 squares, 10 tall triangles, 10 triangles, 10 right triangles, 10 square frames, 6 rectangles, 4 large squares, 4 window squares, 4 hexagons, 3 L-shapes and 12 letter & number Click-ins — 105 pieces in total, plus a sticker sheet.',
+  },
+  {
+    id: 'ball-run-90',
+    name: '90 Pcs Ball Run',
+    price: 65,
+    category: 'building',
+    tags: ['ball-run', 'new'],
+    badge: 'New',
+    meta: '90 pieces · Marbles & ramps · 3+ yrs',
+    image: 'boxBallRun',
+    packshot: true,
+    gallery: ['boxBallRun', 'ballRunTower', 'ballRunPlay', 'wallBallRun'],
+    description:
+      'Pastel magnetic tiles plus clear ramps, tubes and marbles. Build a tower, set the marbles rolling and redesign the run as many times as you like.',
+    facts: [
+      { value: '90', label: 'pieces' },
+      { value: 'Marbles', label: 'included' },
+      { value: '3+', label: 'years' },
+      { value: 'Free', label: 'idea booklet' },
+    ],
+    inside:
+      'Pastel magnetic tiles with ball-run windows, clear ramps and tubes, a collecting bowl and marbles — 90 pieces in total.',
+  },
+  {
+    id: 'car-track-65',
+    name: '65 Pcs Car Track',
+    price: 55,
+    category: 'building',
+    tags: ['car-track'],
+    badge: 'Kids’ favourite',
+    meta: '65 pieces · Roads & 2 cars · 3+ yrs',
+    image: 'boxCarTrack',
+    packshot: true,
+    gallery: ['boxCarTrack', 'kidsCarTrack', 'carTrackPlay', 'carTrackBox'],
+    description:
+      'Raised roads, ramps, bridges and two light-up cars that drive along the track. Build a city, a race loop or a multi-level highway.',
+    facts: [
+      { value: '65', label: 'pieces' },
+      { value: '2', label: 'cars' },
+      { value: '3+', label: 'years' },
+      { value: 'Free', label: 'idea booklet' },
+    ],
+    inside:
+      'Road tiles, curves and ramps, pillars and supports, signs and 2 electric cars — 65 pieces in total.',
+  },
+  {
+    id: 'mini-farm-50',
+    name: '50 Pcs Mini Farm',
+    price: 22,
+    category: 'mini',
+    tags: [],
+    badge: 'Gift idea',
+    meta: '50 pieces · Farm animals · Travel tin',
+    image: 'miniFarm',
+    packshot: false,
+    gallery: ['miniFarm', 'miniFarmPlay'],
+    description:
+      'A 50-piece farm in a handy travel tin — barn, fences and animals for building on the go.',
+    facts: [
+      { value: '50', label: 'pieces' },
+      { value: 'Tin', label: 'travel case' },
+      { value: '3+', label: 'years' },
+      { value: 'Farm', label: 'theme' },
+    ],
+    inside: 'Magnetic tiles, farm animal pieces and fences in a reusable tin — 50 pieces in total.',
+  },
+  {
+    id: 'mini-fairy-50',
+    name: '50 Pcs Mini Fairy Tale',
+    price: 22,
+    category: 'mini',
+    tags: [],
+    meta: '50 pieces · Castle & unicorn · Travel tin',
+    image: 'miniFairyTale',
+    packshot: false,
+    gallery: ['miniFairyTale', 'miniFairyBag', 'unicornCastle'],
+    description:
+      'A 50-piece fairy-tale castle in a pretty travel tin — towers, a princess and a unicorn to build stories with.',
+    facts: [
+      { value: '50', label: 'pieces' },
+      { value: 'Tin', label: 'travel case' },
+      { value: '3+', label: 'years' },
+      { value: 'Fairy', label: 'theme' },
+    ],
+    inside: 'Pastel magnetic tiles, princess and unicorn figures in a reusable tin — 50 pieces in total.',
+  },
+]
+
+export const getProduct = (id: string) => products.find((p) => p.id === id)
+export const formatPrice = (n: number) => `JD ${n % 1 === 0 ? n : n.toFixed(2)}`
