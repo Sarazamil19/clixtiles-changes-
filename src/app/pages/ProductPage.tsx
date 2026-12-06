@@ -5,7 +5,7 @@ import { ProductCard } from '../components/ProductCard'
 import { WhatsAppIcon } from '../components/WhatsAppIcon'
 import { Price } from '../components/Price'
 import { formatPrice, getProduct, products } from '../data/products'
-import { img } from '../data/images'
+import { img, showWhole, type ImageKey } from '../data/images'
 import { whatsappLink } from '../data/config'
 import { useStore } from '../store'
 
@@ -31,7 +31,8 @@ export function ProductPage({ id }: { id: string }) {
   }
 
   const related = products.filter((p) => p.id !== product.id).slice(0, 3)
-  const isPack = (i: number) => i === 0 && product.packshot
+  /** Packshots, charts and posts are shown whole on white; lifestyle photos fill the frame. */
+  const isPack = (i: number, g: ImageKey = product.gallery[i]) => showWhole(g) || (i === 0 && product.packshot)
 
   const goToSlide = (i: number) => {
     setSlide(i)
@@ -50,7 +51,7 @@ export function ProductPage({ id }: { id: string }) {
           >
             {product.gallery.map((g, i) => (
               <div key={g} className={`aspect-[39/42] w-full shrink-0 snap-start ${isPack(i) ? 'bg-white' : ''}`}>
-                <ImageWithFallback src={img(g)} alt={product.name} className={`h-full w-full ${isPack(i) ? 'object-contain p-6' : 'object-cover'}`} />
+                <ImageWithFallback src={img(g)} alt={product.name} className={`h-full w-full ${isPack(i) ? 'object-contain' : 'object-cover'}`} />
               </div>
             ))}
           </div>
@@ -82,8 +83,8 @@ export function ProductPage({ id }: { id: string }) {
           )}
           <div className="grid grid-cols-2 gap-3">
             {product.gallery.slice(1).map((g) => (
-              <div key={g} className="aspect-[404/480] overflow-hidden rounded-2xl">
-                <ImageWithFallback src={img(g)} alt={product.name} className="h-full w-full object-cover" />
+              <div key={g} className={`aspect-[404/480] overflow-hidden rounded-2xl ${showWhole(g) ? 'bg-white' : ''}`}>
+                <ImageWithFallback src={img(g)} alt={product.name} className={`h-full w-full ${showWhole(g) ? 'object-contain' : 'object-cover'}`} />
               </div>
             ))}
           </div>

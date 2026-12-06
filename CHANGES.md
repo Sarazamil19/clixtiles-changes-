@@ -2,6 +2,29 @@
 
 Files to copy into Figma Make. Every path matches the project exactly: create (or replace) the file at the same path and paste its contents.
 
+## Update 4 — new hero, full product galleries, mini-set sale, trust icons, reel covers
+
+Photos load straight from this repo on GitHub, so you don't need to copy any images into Figma Make. Only the code files below need copying.
+
+### Changed files (replace the whole file)
+
+- `src/app/components/sections/Hero.tsx` — new hero: the girl with the Clix box, shown whole on white. Headline “Imagine it. Click it.” Below the photo on mobile, side by side on desktop.
+- `src/app/components/sections/HomeSections.tsx` — the trust pills are now one horizontal row of 4 coloured icons with short labels (Non-toxic & BPA-free · Welded & riveted · Letters & numbers · Ages 3+).
+- `src/app/pages/ProductPage.tsx` — charts, idea sheets and posts are shown whole (never cropped) on white, on mobile and desktop.
+- `src/app/data/products.ts`
+  - 105 Infinity Set gallery: box → Inside 105 → Vibrant → One set → Click-ins → Hexagon → Bright colours → Stronger magnets → booklet → open box.
+  - Ball Run: “Inside Ball Run 90” chart is the second image; the “What's inside” text now matches the chart.
+  - Car Track: renamed **59 Pcs Car Track** to match the box chart. The “Inside 59” chart is second, followed by 3 new photos; the “What's inside” text now matches the chart.
+  - Mini sets: ~~JD 29~~ → **JD 19** (both).
+- `src/app/data/images.ts` — names for the new photos, plus the list of graphics that must never be cropped.
+- `src/app/data/content.ts` — reel cards use the real Instagram covers; “Wall ball run” is now “Magnetic wall”; the Car track category reads 59 pieces.
+
+### New images (already in `public/images`, nothing to copy)
+
+hero-girl-click, inside-car-track, inside-ball-run, post-vibrant, post-one-set, post-stronger-magnets, car-track-boy-bridge, car-track-shelf, car-track-girl, reel-ball-maze, reel-car-track, reel-palestine-flag, reel-magnetic-wall. Updated: inside-105, post-click-ins, post-hexagon, post-bright-colors.
+
+---
+
 ## Update 3 — fix blank preview in Figma Make
 
 Figma Make's starter loads `src/App.tsx` and `src/index.css`, but the app lives in `src/app/` and `src/styles/`, so the preview showed the empty starter. These files now point to the real app.

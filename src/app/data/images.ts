@@ -50,8 +50,38 @@ const files = {
   postClickIns: 'post-click-ins.jpg',
   postHexagon: 'post-hexagon.jpg',
   postBrightColors: 'post-bright-colors.jpg',
+  postVibrant: 'post-vibrant.jpg',
+  postOneSet: 'post-one-set.jpg',
+  postStrongerMagnets: 'post-stronger-magnets.jpg',
+  insideCarTrack: 'inside-car-track.jpg',
+  insideBallRun: 'inside-ball-run.jpg',
+
+  // Hero + more car track
+  heroGirlClick: 'hero-girl-click.jpg',
+  carTrackBoyBridge: 'car-track-boy-bridge.jpg',
+  carTrackShelf: 'car-track-shelf.jpg',
+  carTrackGirl: 'car-track-girl.jpg',
+
+  // Instagram reel covers
+  reelBallMaze: 'reel-ball-maze.jpg',
+  reelCarTrack: 'reel-car-track.jpg',
+  reelPalestineFlag: 'reel-palestine-flag.jpg',
+  reelMagneticWall: 'reel-magnetic-wall.jpg',
 } as const
 
 export type ImageKey = keyof typeof files
 
 export const img = (key: ImageKey) => `${IMAGE_BASE}/${files[key]}`
+
+/**
+ * Graphics with text or charts (inside charts, idea sheets, square posts).
+ * These are always shown whole — never cropped — on a white background.
+ */
+const containKeys = new Set<ImageKey>([
+  'box105', 'boxBallRun', 'boxCarTrack', 'miniFarm',
+  'miniFarmInside', 'miniFarmIdeas', 'miniFairyInside', 'miniFairyIdeas',
+  'inside105', 'insideCarTrack', 'insideBallRun', 'tilesFeatures',
+  'postClickIns', 'postHexagon', 'postBrightColors', 'postVibrant', 'postOneSet', 'postStrongerMagnets',
+])
+
+export const showWhole = (key: ImageKey) => containKeys.has(key)

@@ -35,7 +35,10 @@ export const products: Product[] = [
     meta: '105 pieces · Letters & numbers · 3+ yrs',
     image: 'box105',
     packshot: true,
-    gallery: ['box105', 'box105Booklet', 'box105Open', 'inside105', 'lettersHand'],
+    gallery: [
+      'box105', 'inside105', 'postVibrant', 'postOneSet', 'postClickIns',
+      'postHexagon', 'postBrightColors', 'postStrongerMagnets', 'box105Booklet', 'box105Open',
+    ],
     description:
       'Our signature set: 105 premium magnetic tiles including letters and numbers. Build castles, rockets and hot-air balloons — then spell your name. Designed for open-ended, screen-free play that grows problem-solving, engineering and fine-motor skills.',
     facts: [
@@ -58,7 +61,7 @@ export const products: Product[] = [
     meta: '90 pieces · Marbles & ramps · 3+ yrs',
     image: 'boxBallRun',
     packshot: true,
-    gallery: ['boxBallRun', 'ballRunTower', 'ballRunPlay', 'wallBallRun'],
+    gallery: ['boxBallRun', 'insideBallRun', 'ballRunTower', 'ballRunPlay', 'wallBallRun'],
     description:
       'Pastel magnetic tiles plus clear ramps, tubes and marbles. Build a tower, set the marbles rolling and redesign the run as many times as you like.',
     facts: [
@@ -68,35 +71,36 @@ export const products: Product[] = [
       { value: 'Free', label: 'idea booklet' },
     ],
     inside:
-      'Pastel magnetic tiles with ball-run windows, clear ramps and tubes, a collecting bowl and marbles — 90 pieces in total.',
+      '6 marbles, 33 ball-run tiles, 8 short tubes, 8 long tubes, 12 corner pieces, 5 S-curves, 2 spiral funnels, 8 wavy tubes and 8 U-curves — 90 pieces in total.',
   },
   {
     id: 'car-track-65',
-    name: '65 Pcs Car Track',
+    name: '59 Pcs Car Track',
     price: 52,
     compareAt: 59,
     category: 'building',
     tags: ['car-track'],
     badge: 'Kids’ favourite',
-    meta: '65 pieces · Roads & 2 cars · 3+ yrs',
+    meta: '59 pieces · Roads & 2 cars · 3+ yrs',
     image: 'boxCarTrack',
     packshot: true,
-    gallery: ['boxCarTrack', 'carTrackPlay', 'kidsCarTrack', 'boyCarTrack'],
+    gallery: ['boxCarTrack', 'insideCarTrack', 'carTrackBoyBridge', 'carTrackShelf', 'carTrackGirl', 'carTrackPlay'],
     description:
       'Raised roads, ramps, bridges and two light-up cars that drive along the track. Build a city, a race loop or a multi-level highway.',
     facts: [
-      { value: '65', label: 'pieces' },
+      { value: '59', label: 'pieces' },
       { value: '2', label: 'cars' },
       { value: '3+', label: 'years' },
       { value: 'Free', label: 'idea booklet' },
     ],
     inside:
-      'Road tiles, curves and ramps, pillars and supports, signs and 2 electric cars — 65 pieces in total.',
+      '22 road tiles (straights, curves, ramps, arrow, checker and parking tiles), 19 pillars (10 clear, 9 black), 10 road signs, 2 cars and a sticker sheet — 59 pieces in total.',
   },
   {
     id: 'mini-farm-50',
     name: '50 Pcs Mini Farm',
-    price: 22,
+    price: 19,
+    compareAt: 29,
     category: 'mini',
     tags: [],
     badge: 'Gift idea',
@@ -117,7 +121,8 @@ export const products: Product[] = [
   {
     id: 'mini-fairy-50',
     name: '50 Pcs Mini Fairy Tale',
-    price: 22,
+    price: 19,
+    compareAt: 29,
     category: 'mini',
     tags: [],
     meta: '50 pieces · Castle & unicorn · Travel tin',

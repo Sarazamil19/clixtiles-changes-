@@ -1,4 +1,4 @@
-import { ArrowRight, Instagram, Play } from 'lucide-react'
+import { ArrowRight, Baby, CaseSensitive, Instagram, Leaf, Play, ShieldCheck } from 'lucide-react'
 import { ImageWithFallback } from '../figma/ImageWithFallback'
 import { ProductCard } from '../ProductCard'
 import { SectionHead } from './SectionHead'
@@ -12,23 +12,27 @@ const wrap = 'mx-auto max-w-[1440px] px-5 md:px-12'
 /** Horizontal swipe row on mobile, grid on desktop */
 const swipe = 'no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 md:mx-0 md:grid md:gap-4 md:overflow-visible md:px-0'
 
+const trust = [
+  { icon: Leaf, color: 'bg-clix-green', text: 'Non-toxic & BPA-free' },
+  { icon: ShieldCheck, color: 'bg-clix-purple', text: 'Welded & riveted' },
+  { icon: CaseSensitive, color: 'bg-clix-orange', text: 'Letters & numbers' },
+  { icon: Baby, color: 'bg-clix-red', text: 'Ages 3+' },
+]
+
 export function Intro() {
-  const chips = [
-    ['bg-clix-green', '100% non-toxic & BPA-free'],
-    ['bg-clix-purple', 'Ultrasonic welded + riveted'],
-    ['bg-clix-orange', 'Letters & numbers included'],
-    ['bg-clix-red', 'Ages 3+'],
-  ]
   return (
     <section className={`${wrap} py-12 text-center md:py-28`}>
       <p className="mx-auto max-w-[1040px] text-xl leading-[1.4] font-medium tracking-tight md:text-[40px] md:leading-[1.3]">
         Premium magnetic tiles, designed by a mom for the builders of tomorrow — safe, durable and made for hours of screen-free play.
       </p>
-      <ul className="mt-6 flex flex-wrap justify-center gap-2 md:mt-10 md:gap-10">
-        {chips.map(([dot, text]) => (
-          <li key={text} className="flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-clix-muted md:bg-transparent md:p-0 md:text-[15px]">
-            <span className={`h-2 w-2 rounded-full md:h-2.5 md:w-2.5 ${dot}`} />
-            {text}
+      {/* One horizontal row of 4 — never wraps */}
+      <ul className="mx-auto mt-8 grid max-w-[880px] grid-cols-4 gap-2 md:mt-12 md:gap-8">
+        {trust.map(({ icon: Icon, color, text }) => (
+          <li key={text} className="flex flex-col items-center gap-2 md:gap-3">
+            <span className={`flex h-11 w-11 items-center justify-center rounded-full text-white md:h-16 md:w-16 ${color}`}>
+              <Icon className="h-5 w-5 md:h-7 md:w-7" strokeWidth={2.2} />
+            </span>
+            <span className="text-[11px] leading-tight font-semibold text-clix-ink md:text-[15px]">{text}</span>
           </li>
         ))}
       </ul>

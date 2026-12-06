@@ -1,24 +1,35 @@
 import { img } from '../../data/images'
 import { useStore } from '../../store'
 
-/** Full-width hero photo. */
+/**
+ * Hero: the girl-with-the-Click-box photo, always shown whole on white.
+ * Mobile: photo on top, text and button below. Desktop: text left, photo right.
+ */
 export function Hero() {
   const { go } = useStore()
 
   return (
-    <section className="relative h-[640px] overflow-hidden md:h-[780px]">
-      <img src={img('castlePlayroom')} alt="A rainbow castle built from Clix-Tiles in a playroom" className="absolute inset-0 h-full w-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#3d3631]/15 to-[#3d3631]/75" />
+    <section className="bg-white">
+      <div className="mx-auto flex max-w-[1440px] flex-col md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center md:gap-10 md:px-12 md:py-10">
+        <div className="order-1 md:order-2">
+          <img
+            src={img('heroGirlClick')}
+            alt="A little girl building with Clix-Tiles next to the Clix box"
+            className="aspect-[2576/1661] w-full object-contain"
+          />
+        </div>
 
-      <div className="relative mx-auto flex h-full max-w-[1440px] items-end px-5 pb-8 md:px-12 md:pb-16">
-        <div className="w-full md:w-auto">
-          <p className="text-[11px] font-bold tracking-[0.16em] text-white md:text-[13px]">WHERE LEARNING MEETS PLAY</p>
-          <h1 className="mt-4 text-[44px] leading-[1.02] font-bold text-white md:mt-6 md:text-[84px] md:leading-none">
-            Build it. Imagine it.
+        <div className="order-2 px-5 pt-4 pb-10 md:order-1 md:p-0">
+          <p className="text-[11px] font-bold tracking-[0.16em] text-clix-purple md:text-[13px]">WHERE LEARNING MEETS PLAY</p>
+          <h1 className="mt-3 text-[44px] leading-[1.02] font-bold text-clix-ink md:mt-5 md:text-[80px] md:leading-none">
+            Imagine it.
             <br />
-            Grow with it.
+            <span className="text-clix-red">Click it.</span>
           </h1>
-          <button onClick={() => go({ page: 'shop' })} className="mt-6 w-full rounded-full bg-white px-7 py-4 font-bold text-clix-purple hover:bg-clix-base md:mt-7 md:w-auto">
+          <button
+            onClick={() => go({ page: 'shop' })}
+            className="mt-6 w-full rounded-full bg-clix-purple px-7 py-4 font-bold text-white hover:bg-clix-purple-dark md:mt-8 md:w-auto"
+          >
             Shop the collection
           </button>
         </div>
