@@ -13,10 +13,6 @@ export const FACEBOOK_URL = '#'
 export const IMAGE_BASE =
   'https://raw.githubusercontent.com/Sarazamil19/clixtiles-changes-/main/public/images'
 
-// Hero video: paste a direct .mp4 link here when your clip is ready.
-// While empty, the hero shows its poster photo instead.
-export const HERO_VIDEO_URL = ''
-
 export const CURRENCY = 'JD'
 
 export function whatsappLink(message: string) {

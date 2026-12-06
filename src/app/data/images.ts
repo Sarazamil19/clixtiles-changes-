@@ -7,14 +7,22 @@ import { IMAGE_BASE } from './config'
 const files = {
   // Product packshots (white background)
   box105: 'box-105.jpg',
+  box105Booklet: 'box-105-booklet.jpg',
+  box105Open: 'box-105-open.jpg',
   boxBallRun: 'box-ball-run.jpg',
   boxCarTrack: 'box-car-track.jpg',
 
   // Mini sets
   miniFarm: 'mini-farm.jpg',
   miniFarmPlay: 'mini-farm-play.jpg',
+  miniFarmBag: 'mini-farm-bag.jpg',
+  miniFarmInside: 'mini-farm-inside.jpg',
+  miniFarmIdeas: 'mini-farm-ideas.jpg',
   miniFairyTale: 'mini-fairy-tale.jpg',
   miniFairyBag: 'mini-fairy-bag.jpg',
+  miniFairyCar: 'mini-fairy-car.jpg',
+  miniFairyInside: 'mini-fairy-inside.jpg',
+  miniFairyIdeas: 'mini-fairy-ideas.jpg',
 
   // Lifestyle
   castlePlayroom: 'castle-playroom.jpg',

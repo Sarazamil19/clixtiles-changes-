@@ -1,7 +1,7 @@
 import { Lock, Minus, Plus, ShoppingBag, X } from 'lucide-react'
 import { ImageWithFallback } from './figma/ImageWithFallback'
 import { img } from '../data/images'
-import { formatPrice } from '../data/products'
+import { formatPrice, savingOf } from '../data/products'
 import { whatsappLink } from '../data/config'
 import { useStore } from '../store'
 import { WhatsAppIcon } from './WhatsAppIcon'
@@ -14,6 +14,7 @@ export function orderMessage(lines: { product: { name: string; price: number }; 
 export function BagDrawer() {
   const { bag, bagOpen, setBagOpen, setQty, removeFromBag, subtotal, bagCount, setCheckoutOpen, go } = useStore()
   if (!bagOpen) return null
+  const saved = bag.reduce((n, l) => n + savingOf(l.product) * l.qty, 0)
 
   return (
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Your bag">
@@ -47,7 +48,10 @@ export function BagDrawer() {
                   <div className="flex min-w-0 flex-1 flex-col">
                     <div className="flex justify-between gap-3">
                       <p className="font-bold md:text-[17px]">{product.name}</p>
-                      <p className="font-bold whitespace-nowrap md:text-[17px]">{formatPrice(product.price * qty)}</p>
+                      <p className="text-right whitespace-nowrap">
+                        <span className={`block font-bold md:text-[17px] ${savingOf(product) ? 'text-clix-red' : ''}`}>{formatPrice(product.price * qty)}</span>
+                        {savingOf(product) > 0 && <span className="text-xs text-clix-muted line-through">{formatPrice(product.compareAt! * qty)}</span>}
+                      </p>
                     </div>
                     <p className="text-xs text-clix-muted md:text-sm">{product.meta.split(' · ')[0]}</p>
                     <div className="mt-auto flex items-center justify-between pt-3">
@@ -71,6 +75,7 @@ export function BagDrawer() {
 
             <div className="space-y-2.5 rounded-t-3xl bg-white px-5 pt-5 pb-8 md:rounded-none md:px-8 md:pt-6">
               <Row label="Subtotal" value={formatPrice(subtotal)} />
+              {saved > 0 && <Row label="You save" value={formatPrice(saved)} accent />}
               <Row label="Delivery" value="Added at checkout" />
               <div className="flex justify-between pt-1 text-lg font-bold md:text-[22px]">
                 <span>Total (excl. delivery)</span>
@@ -102,11 +107,11 @@ export function BagDrawer() {
   )
 }
 
-function Row({ label, value }: { label: string; value: string }) {
+function Row({ label, value, accent = false }: { label: string; value: string; accent?: boolean }) {
   return (
     <div className="flex justify-between text-sm md:text-[15px]">
       <span className="text-clix-muted">{label}</span>
-      <span className="font-semibold">{value}</span>
+      <span className={`font-semibold ${accent ? 'text-clix-red' : ''}`}>{value}</span>
     </div>
   )
 }

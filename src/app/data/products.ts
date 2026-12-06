@@ -6,7 +6,9 @@ export type ProductTag = 'ball-run' | 'car-track' | 'new'
 export type Product = {
   id: string
   name: string
-  price: number // JD — ⚠️ placeholder prices, confirm before launch
+  price: number // JD — current (discounted) price
+  /** Original price before the discount; shown crossed out */
+  compareAt?: number
   category: ProductCategory
   tags: ProductTag[]
   badge?: string
@@ -25,14 +27,15 @@ export const products: Product[] = [
   {
     id: 'infinity-105',
     name: '105 Infinity Set',
-    price: 75,
+    price: 49,
+    compareAt: 55,
     category: 'building',
     tags: [],
     badge: 'Bestseller',
     meta: '105 pieces · Letters & numbers · 3+ yrs',
     image: 'box105',
     packshot: true,
-    gallery: ['box105', 'hexagons', 'inside105', 'lettersHand', 'balloon'],
+    gallery: ['box105', 'box105Booklet', 'box105Open', 'inside105', 'lettersHand'],
     description:
       'Our signature set: 105 premium magnetic tiles including letters and numbers. Build castles, rockets and hot-air balloons — then spell your name. Designed for open-ended, screen-free play that grows problem-solving, engineering and fine-motor skills.',
     facts: [
@@ -47,7 +50,8 @@ export const products: Product[] = [
   {
     id: 'ball-run-90',
     name: '90 Pcs Ball Run',
-    price: 65,
+    price: 39,
+    compareAt: 47,
     category: 'building',
     tags: ['ball-run', 'new'],
     badge: 'New',
@@ -69,14 +73,15 @@ export const products: Product[] = [
   {
     id: 'car-track-65',
     name: '65 Pcs Car Track',
-    price: 55,
+    price: 52,
+    compareAt: 59,
     category: 'building',
     tags: ['car-track'],
     badge: 'Kids’ favourite',
     meta: '65 pieces · Roads & 2 cars · 3+ yrs',
     image: 'boxCarTrack',
     packshot: true,
-    gallery: ['boxCarTrack', 'kidsCarTrack', 'carTrackPlay', 'carTrackBox'],
+    gallery: ['boxCarTrack', 'carTrackPlay', 'kidsCarTrack', 'boyCarTrack'],
     description:
       'Raised roads, ramps, bridges and two light-up cars that drive along the track. Build a city, a race loop or a multi-level highway.',
     facts: [
@@ -97,8 +102,8 @@ export const products: Product[] = [
     badge: 'Gift idea',
     meta: '50 pieces · Farm animals · Travel tin',
     image: 'miniFarm',
-    packshot: false,
-    gallery: ['miniFarm', 'miniFarmPlay'],
+    packshot: true,
+    gallery: ['miniFarm', 'miniFarmPlay', 'miniFarmBag', 'miniFarmInside', 'miniFarmIdeas'],
     description:
       'A 50-piece farm in a handy travel tin — barn, fences and animals for building on the go.',
     facts: [
@@ -118,7 +123,7 @@ export const products: Product[] = [
     meta: '50 pieces · Castle & unicorn · Travel tin',
     image: 'miniFairyTale',
     packshot: false,
-    gallery: ['miniFairyTale', 'miniFairyBag', 'unicornCastle'],
+    gallery: ['miniFairyTale', 'miniFairyBag', 'miniFairyCar', 'miniFairyInside', 'miniFairyIdeas'],
     description:
       'A 50-piece fairy-tale castle in a pretty travel tin — towers, a princess and a unicorn to build stories with.',
     facts: [
@@ -133,3 +138,6 @@ export const products: Product[] = [
 
 export const getProduct = (id: string) => products.find((p) => p.id === id)
 export const formatPrice = (n: number) => `JD ${n % 1 === 0 ? n : n.toFixed(2)}`
+
+/** Amount saved per item, or 0 if the product isn't discounted */
+export const savingOf = (p: Product) => (p.compareAt && p.compareAt > p.price ? p.compareAt - p.price : 0)

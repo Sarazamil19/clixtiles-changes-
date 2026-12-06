@@ -3,6 +3,7 @@ import { Banknote, ChevronLeft, Heart, Minus, Plus, ShieldCheck, Truck } from 'l
 import { ImageWithFallback } from '../components/figma/ImageWithFallback'
 import { ProductCard } from '../components/ProductCard'
 import { WhatsAppIcon } from '../components/WhatsAppIcon'
+import { Price } from '../components/Price'
 import { formatPrice, getProduct, products } from '../data/products'
 import { img } from '../data/images'
 import { whatsappLink } from '../data/config'
@@ -94,7 +95,9 @@ export function ProductPage({ id }: { id: string }) {
             <button onClick={() => go({ page: 'shop' })}>Shop</button> / {product.category === 'mini' ? 'Mini sets' : 'Building sets'}
           </p>
           <h1 className="mt-2 text-[30px] leading-tight font-bold md:mt-6 md:text-[46px]">{product.name}</h1>
-          <p className="mt-2 text-[26px] font-bold text-clix-purple md:mt-4 md:text-[32px]">{formatPrice(product.price)}</p>
+          <div className="mt-2 md:mt-4">
+            <Price product={product} size="page" />
+          </div>
           <p className="mt-3 text-sm leading-relaxed text-clix-muted md:mt-6 md:text-base">{product.description}</p>
 
           <div className="mt-5 grid grid-cols-2 gap-2 md:grid-cols-4 md:mt-6">

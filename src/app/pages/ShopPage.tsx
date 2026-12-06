@@ -1,4 +1,4 @@
-import { ArrowRight, Banknote, Play, ShieldCheck, Truck } from 'lucide-react'
+import { ArrowRight, Banknote, Instagram, ShieldCheck, Truck } from 'lucide-react'
 import { ProductCard } from '../components/ProductCard'
 import { ImageWithFallback } from '../components/figma/ImageWithFallback'
 import { products, type Product } from '../data/products'
@@ -91,7 +91,7 @@ export function ShopPage() {
               <span className="absolute inset-0 bg-[#3d3631]/35" />
               <span className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center text-white">
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white md:h-16 md:w-16">
-                  <Play size={20} className="text-clix-purple" fill="currentColor" />
+                  <Instagram size={22} className="text-clix-purple" />
                 </span>
                 <span className="text-lg leading-tight font-bold md:text-[30px]">Mix & match your own collection</span>
                 <span className="hidden text-[15px] opacity-90 md:block">Every Clix set clicks with every other.</span>

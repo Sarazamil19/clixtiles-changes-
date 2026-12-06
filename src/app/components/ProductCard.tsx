@@ -1,6 +1,7 @@
 import { ImageWithFallback } from './figma/ImageWithFallback'
+import { Price, SaleTag } from './Price'
 import { img } from '../data/images'
-import { formatPrice, type Product } from '../data/products'
+import type { Product } from '../data/products'
 import { useStore } from '../store'
 
 export function ProductCard({ product, className = '', tall = false }: { product: Product; className?: string; tall?: boolean }) {
@@ -20,6 +21,7 @@ export function ProductCard({ product, className = '', tall = false }: { product
             {product.badge}
           </span>
         )}
+        <SaleTag product={product} className="absolute right-2.5 bottom-2.5 md:right-4 md:bottom-4" />
       </button>
 
       <div className="mt-2.5 md:mt-3.5">
@@ -29,7 +31,9 @@ export function ProductCard({ product, className = '', tall = false }: { product
               {product.name}
             </button>
           </h3>
-          <p className="order-last text-base font-bold text-clix-purple md:order-none md:text-[21px] md:text-clix-ink">{formatPrice(product.price)}</p>
+          <span className="order-last md:order-none md:shrink-0">
+            <Price product={product} />
+          </span>
         </div>
         <p className="mt-0.5 text-xs text-clix-muted md:mt-1.5 md:text-[15px]">{product.meta}</p>
         <button onClick={open} className="mt-2 hidden text-sm font-bold text-clix-purple underline underline-offset-4 md:block">
