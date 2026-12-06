@@ -2,6 +2,22 @@
 
 Files to copy into Figma Make. Every path matches the project exactly: create (or replace) the file at the same path and paste its contents.
 
+## Update 3 — fix blank preview in Figma Make
+
+Figma Make's starter loads `src/App.tsx` and `src/index.css`, but the app lives in `src/app/` and `src/styles/`, so the preview showed the empty starter. These files now point to the real app.
+
+### New files
+
+- `src/App.tsx` — loads the app from `src/app/App.tsx`.
+- `src/index.css` — loads the styles from `src/styles/index.css`.
+- `src/vite-env.d.ts` — standard Vite type file.
+
+### Changed files
+
+- `src/main.tsx` — now loads `./App` and `./index.css`, matching Figma Make's starter.
+
+---
+
 ## Update 2 — product photos, discount prices, no hero video
 
 ### Changed files (replace the whole file)
