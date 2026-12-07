@@ -49,7 +49,7 @@ Orders are saved in **Supabase**, a free online database. You create the account
 
      Great news — your Clix-Tiles order {{order_number}} is confirmed!
 
-     {{items}}
+     {{{items_html}}}
 
      Total (excl. delivery): {{subtotal}}
      Payment: {{payment}}
@@ -79,7 +79,7 @@ Orders are saved in **Supabase**, a free online database. You create the account
      Notes: {{notes}}
      Payment: {{payment}}
 
-     {{items}}
+     {{{items_html}}}
 
      Total (excl. delivery): {{subtotal}}
      ```

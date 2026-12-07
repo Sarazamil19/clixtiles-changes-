@@ -170,6 +170,11 @@ async function sendEmail(templateId: string, params: Record<string, string>) {
 
 const itemLines = (items: OrderItem[]) => items.map((i) => `${i.qty} × ${i.name} — ${formatPrice(i.qty * i.price)}`).join('\n')
 
+const escapeHtml = (t: string) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
+
+/** Items one per line, for formatted (HTML) email templates: use {{{items_html}}} */
+const itemsHtml = (items: OrderItem[]) => items.map((i) => escapeHtml(`${i.qty} × ${i.name} — ${formatPrice(i.qty * i.price)}`)).join('<br>')
+
 /** Emails you (the owner) every new order */
 async function emailOwner(o: Omit<Order, 'created_at'>) {
   if (!ORDER_EMAIL || !EMAILJS_SERVICE_ID || !EMAILJS_PUBLIC_KEY || !EMAILJS_OWNER_TEMPLATE_ID) return
@@ -183,6 +188,7 @@ async function emailOwner(o: Omit<Order, 'created_at'>) {
     notes: o.notes || '—',
     payment: o.payment,
     items: itemLines(o.items),
+    items_html: itemsHtml(o.items),
     subtotal: formatPrice(o.subtotal),
   })
 }
@@ -278,6 +284,7 @@ export async function emailCustomerConfirmed(o: Order) {
     to_name: o.customer_name.split(' ')[0],
     order_number: o.order_number,
     items: itemLines(o.items),
+    items_html: itemsHtml(o.items),
     subtotal: formatPrice(Number(o.subtotal)),
     payment: o.payment,
     cliq_note: o.payment === 'CliQ' ? 'We will send you our CliQ alias to complete payment.' : 'Please have the amount ready in cash when your order arrives.',

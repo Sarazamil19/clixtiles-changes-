@@ -36,9 +36,9 @@ export const ordersReady = () => Boolean(SUPABASE_URL && SUPABASE_ANON_KEY)
  * - Confirmed  → the customer gets an email              (EMAILJS_TEMPLATE_ID)
  * Paste the values from emailjs.com (steps in SETUP-ORDERS.md).
  */
-export const EMAILJS_SERVICE_ID = '' // e.g. 'service_ab12cd3'
-export const EMAILJS_TEMPLATE_ID = '' // customer "order confirmed" template, e.g. 'template_xy45z'
-export const EMAILJS_OWNER_TEMPLATE_ID = '' // your "new order" template, e.g. 'template_ab12c'
-export const EMAILJS_PUBLIC_KEY = '' // Account → General → Public key
+export const EMAILJS_SERVICE_ID = 'service_6337m45' // e.g. 'service_ab12cd3'
+export const EMAILJS_TEMPLATE_ID = 'template_prk3h7h' // customer "order confirmed" template, e.g. 'template_xy45z'
+export const EMAILJS_OWNER_TEMPLATE_ID = 'template_dgb0zn8' // your "new order" template, e.g. 'template_ab12c'
+export const EMAILJS_PUBLIC_KEY = 'QgQuCVe_rltVg1sd9' // Account → General → Public key
 
 export const customerEmailsReady = () => Boolean(EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY)
