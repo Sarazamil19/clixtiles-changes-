@@ -6,6 +6,7 @@
  */
 import {
   customerEmailsReady,
+  EMAILJS_OWNER_TEMPLATE_ID,
   EMAILJS_PUBLIC_KEY,
   EMAILJS_SERVICE_ID,
   EMAILJS_TEMPLATE_ID,
@@ -152,28 +153,37 @@ export async function getPublicOrder(id: string): Promise<PublicOrder | null> {
   return rows[0] ?? null
 }
 
-/** Sends the owner an email for each new order (formsubmit.co) */
-async function emailOwner(o: Omit<Order, 'created_at'>) {
-  if (!ORDER_EMAIL) return
-  const items = o.items.map((i) => `${i.qty} × ${i.name} — ${formatPrice(i.qty * i.price)}`).join('\n')
-  await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(ORDER_EMAIL)}`, {
+/** Sends an email through EmailJS using one of your templates */
+async function sendEmail(templateId: string, params: Record<string, string>) {
+  const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      _subject: `New Clix-Tiles order ${o.order_number} — ${formatPrice(o.subtotal)}`,
-      _template: 'table',
-      _captcha: 'false',
-      'Order number': o.order_number,
-      Name: o.customer_name,
-      Phone: o.phone,
-      Email: o.customer_email || '—',
-      City: o.city,
-      Address: o.address,
-      Notes: o.notes || '—',
-      Payment: o.payment,
-      Items: items,
-      'Subtotal (excl. delivery)': formatPrice(o.subtotal),
+      service_id: EMAILJS_SERVICE_ID,
+      template_id: templateId,
+      user_id: EMAILJS_PUBLIC_KEY,
+      template_params: params,
     }),
+  })
+  if (!res.ok) throw new Error(await res.text())
+}
+
+const itemLines = (items: OrderItem[]) => items.map((i) => `${i.qty} × ${i.name} — ${formatPrice(i.qty * i.price)}`).join('\n')
+
+/** Emails you (the owner) every new order */
+async function emailOwner(o: Omit<Order, 'created_at'>) {
+  if (!ORDER_EMAIL || !EMAILJS_SERVICE_ID || !EMAILJS_PUBLIC_KEY || !EMAILJS_OWNER_TEMPLATE_ID) return
+  await sendEmail(EMAILJS_OWNER_TEMPLATE_ID, {
+    to_email: ORDER_EMAIL,
+    order_number: o.order_number,
+    customer_name: o.customer_name,
+    phone: o.phone,
+    customer_email: o.customer_email || '—',
+    address: `${o.address}, ${o.city}`,
+    notes: o.notes || '—',
+    payment: o.payment,
+    items: itemLines(o.items),
+    subtotal: formatPrice(o.subtotal),
   })
 }
 
@@ -263,28 +273,17 @@ export const orderLink = (id: string) => `${window.location.origin}${window.loca
 export async function emailCustomerConfirmed(o: Order) {
   if (!customerEmailsReady()) throw new Error('not-set-up')
   if (!o.customer_email) throw new Error('no-email')
-  const items = o.items.map((i) => `${i.qty} × ${i.name} — ${formatPrice(i.qty * i.price)}`).join('\n')
-  const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      service_id: EMAILJS_SERVICE_ID,
-      template_id: EMAILJS_TEMPLATE_ID,
-      user_id: EMAILJS_PUBLIC_KEY,
-      template_params: {
-        to_email: o.customer_email,
-        to_name: o.customer_name.split(' ')[0],
-        order_number: o.order_number,
-        items,
-        subtotal: formatPrice(Number(o.subtotal)),
-        payment: o.payment,
-        cliq_note: o.payment === 'CliQ' ? 'We will send you our CliQ alias to complete payment.' : 'Please have the amount ready in cash when your order arrives.',
-        address: `${o.address}, ${o.city}`,
-        order_link: orderLink(o.id),
-      },
-    }),
+  await sendEmail(EMAILJS_TEMPLATE_ID, {
+    to_email: o.customer_email,
+    to_name: o.customer_name.split(' ')[0],
+    order_number: o.order_number,
+    items: itemLines(o.items),
+    subtotal: formatPrice(Number(o.subtotal)),
+    payment: o.payment,
+    cliq_note: o.payment === 'CliQ' ? 'We will send you our CliQ alias to complete payment.' : 'Please have the amount ready in cash when your order arrives.',
+    address: `${o.address}, ${o.city}`,
+    order_link: orderLink(o.id),
   })
-  if (!res.ok) throw new Error(await res.text())
 
   const sentAt = new Date().toISOString()
   const save = await fetch(rest(`orders?id=eq.${encodeURIComponent(o.id)}`), {

@@ -2,6 +2,16 @@
 
 Files to copy into Figma Make. Every path matches the project exactly: create (or replace) the file at the same path and paste its contents.
 
+## Update 8 — new-order alerts by EmailJS
+
+New-order alerts to you now go through EmailJS (FormSubmit didn't deliver from the preview).
+
+### Changed files (replace the whole file)
+- `src/app/data/config.ts` — new `EMAILJS_OWNER_TEMPLATE_ID` setting.
+- `src/app/data/orders.ts` — sends both emails (new order → you, confirmed → customer) through EmailJS.
+
+---
+
 ## Update 7 — email the customer when you confirm their order
 
 Checkout has a new (optional) email field. When you change an order to **Confirmed** in the dashboard, the customer automatically gets a “your order is confirmed” email with their items, total, payment info and order link. Set up EmailJS once — **SETUP-ORDERS.md, step 6**.

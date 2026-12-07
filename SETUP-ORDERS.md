@@ -64,8 +64,28 @@ Orders are saved in **Supabase**, a free online database. You create the account
      Clix-Tiles
      ```
    **Save**, and copy the **Template ID**.
-4. **Account** → **General** → copy your **Public Key**.
-5. Send Claude the 3 values (Service ID, Template ID, Public Key), or paste them into `src/app/data/config.ts`.
+4. Create a **second template** for your new-order alerts (**Email Templates** → **Create New Template**):
+   - **To Email:** `{{to_email}}`
+   - **From Name:** `Clix-Tiles Website`
+   - **Subject:** `🛒 New order {{order_number}} — {{subtotal}}`
+   - **Content:**
+     ```
+     New order {{order_number}}
+
+     Customer: {{customer_name}}
+     Phone: {{phone}}
+     Email: {{customer_email}}
+     Address: {{address}}
+     Notes: {{notes}}
+     Payment: {{payment}}
+
+     {{items}}
+
+     Total (excl. delivery): {{subtotal}}
+     ```
+   **Save**, and copy this **Template ID** too.
+5. **Account** → **General** → copy your **Public Key**.
+6. Send Claude the 4 values (Service ID, customer Template ID, new-order Template ID, Public Key), or paste them into `src/app/data/config.ts`.
 
 Customers type their email at checkout (it's optional). When you change an order to **Confirmed**, the email goes out automatically. You'll see “Confirmation emailed …” on the order, and a **Resend** button if needed. Orders without an email don't get one — call or WhatsApp them instead.
 
