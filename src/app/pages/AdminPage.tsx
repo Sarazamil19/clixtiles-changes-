@@ -148,7 +148,7 @@ function Dashboard({ onSignedOut }: { onSignedOut: () => void }) {
       const m = e instanceof Error ? e.message : ''
       if (m === 'signed-out') onSignedOut()
       else if (m === 'not-set-up') setError('Customer emails aren’t set up yet — see SETUP-ORDERS.md, step 6.')
-      else if (m !== 'no-email') setError(`Couldn’t email ${o.customer_name}. Please try “Send confirmation email” again.`)
+      else if (m !== 'no-email') setError(`Couldn’t email ${o.customer_name}. Please try “Send confirmation email” again.${m ? ` (EmailJS says: ${m.slice(0, 200)})` : ''}`)
     }
   }
 
