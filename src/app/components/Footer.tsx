@@ -105,10 +105,10 @@ export function Footer() {
                 <MessageCircle size={22} />
               </a>
             </div>
-            <p className="hidden text-[13px] text-clix-muted md:block">© {new Date().getFullYear()} Clix-Tiles · Where learning meets play · Amman, Jordan</p>
+            <p className="hidden text-[13px] text-clix-muted md:block">© {new Date().getFullYear()} Clix-Tiles · Where learning meets play · Amman, Jordan · <button onClick={() => go({ page: 'admin' })} className="underline-offset-2 hover:underline">Admin</button></p>
           </div>
         </div>
-        <p className="mt-6 text-xs text-clix-muted md:hidden">© {new Date().getFullYear()} Clix-Tiles · Where learning meets play · Amman, Jordan</p>
+        <p className="mt-6 text-xs text-clix-muted md:hidden">© {new Date().getFullYear()} Clix-Tiles · Where learning meets play · Amman, Jordan · <button onClick={() => go({ page: 'admin' })} className="underline-offset-2 hover:underline">Admin</button></p>
       </div>
     </footer>
   )

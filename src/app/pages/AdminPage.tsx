@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { ChevronDown, Loader2, LogOut, Mail, MailCheck, Phone, RefreshCw, Search } from 'lucide-react'
 import { Logo } from '../components/Logo'
+import { useStore } from '../store'
 import { WhatsAppIcon } from '../components/WhatsAppIcon'
 import { formatPrice } from '../data/products'
 import { customerEmailsReady, ordersReady } from '../data/config'
@@ -42,6 +43,7 @@ export function AdminPage() {
 }
 
 function Shell({ children, onSignOut }: { children: ReactNode; onSignOut?: () => void }) {
+  const { go } = useStore()
   return (
     <div className="min-h-screen bg-clix-base font-sans text-clix-ink">
       <header className="flex items-center justify-between border-b border-clix-line bg-white px-5 py-4 md:px-10">
@@ -49,11 +51,16 @@ function Shell({ children, onSignOut }: { children: ReactNode; onSignOut?: () =>
           <Logo variant="secondary" className="h-8" />
           <span className="hidden text-sm font-bold text-clix-muted sm:inline">Orders</span>
         </div>
+        <div className="flex items-center gap-5">
+          <button onClick={() => go({ page: 'home' })} className="text-sm font-bold text-clix-muted hover:text-clix-ink">
+            View shop
+          </button>
         {onSignOut && (
           <button onClick={onSignOut} className="flex items-center gap-2 text-sm font-bold text-clix-muted hover:text-clix-ink">
             <LogOut size={16} /> Sign out
           </button>
         )}
+        </div>
       </header>
       <main className="px-4 py-6 md:px-10 md:py-10">{children}</main>
     </div>
