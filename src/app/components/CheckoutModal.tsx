@@ -38,7 +38,7 @@ export function CheckoutModal() {
     setError('')
     try {
       const order = await placeOrder(
-        { customer_name: text('name'), phone: text('phone'), city: text('city'), address: text('address'), notes: text('notes'), payment },
+        { customer_name: text('name'), phone: text('phone'), customer_email: text('email') || null, city: text('city'), address: text('address'), notes: text('notes'), payment },
         bag,
       )
       clearBag()
@@ -67,6 +67,7 @@ export function CheckoutModal() {
         <form onSubmit={submit} className="mt-5 space-y-3">
             <input name="name" required maxLength={120} placeholder="Full name" className={field} autoComplete="name" />
             <input name="phone" required type="tel" minLength={7} maxLength={30} placeholder="Phone number (07X XXX XXXX)" className={field} autoComplete="tel" />
+            <input name="email" type="email" maxLength={200} placeholder="Email — we’ll email you when your order is confirmed" className={field} autoComplete="email" />
             <select name="city" required defaultValue="Amman" className={field}>
               {jordanCities.map((c) => (
                 <option key={c}>{c}</option>

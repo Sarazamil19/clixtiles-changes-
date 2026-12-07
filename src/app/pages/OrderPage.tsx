@@ -69,7 +69,7 @@ export function OrderPage({ id }: { id: string }) {
       <div className="flex flex-col items-center text-center">
         <CheckCircle2 size={56} className="text-clix-green" />
         <h1 className="mt-4 text-[28px] leading-tight font-bold md:text-[36px]">Thank you, {order.first_name}!</h1>
-        <p className="mt-2 text-clix-muted">Your order is confirmed. We’ll call you to arrange delivery and confirm the delivery fee.</p>
+        <p className="mt-2 text-clix-muted">We’ve received your order. We’ll contact you to confirm it, arrange delivery and confirm the delivery fee.</p>
         <p className="mt-5 rounded-full bg-white px-5 py-2 text-sm font-bold">
           Order number <span className="text-clix-purple">{order.order_number}</span>
         </p>

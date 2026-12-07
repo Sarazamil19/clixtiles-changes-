@@ -4,7 +4,15 @@
  * - Only the owner (signed in, and listed in the `admins` table) can read and update orders.
  * Database rules live in supabase/setup.sql.
  */
-import { ORDER_EMAIL, SUPABASE_ANON_KEY, SUPABASE_URL } from './config'
+import {
+  customerEmailsReady,
+  EMAILJS_PUBLIC_KEY,
+  EMAILJS_SERVICE_ID,
+  EMAILJS_TEMPLATE_ID,
+  ORDER_EMAIL,
+  SUPABASE_ANON_KEY,
+  SUPABASE_URL,
+} from './config'
 import { formatPrice, type Product } from './products'
 
 export const STATUSES = ['new', 'confirmed', 'out_for_delivery', 'delivered'] as const
@@ -33,6 +41,9 @@ export type Order = {
   status: OrderStatus
   customer_name: string
   phone: string
+  customer_email: string | null
+  /** When the "order confirmed" email was sent to the customer */
+  confirmation_emailed_at: string | null
   city: string
   address: string
   notes: string | null
@@ -47,7 +58,7 @@ export type PublicOrder = Pick<Order, 'order_number' | 'created_at' | 'status' |
   first_name: string
 }
 
-export type NewOrder = Pick<Order, 'customer_name' | 'phone' | 'city' | 'address' | 'notes' | 'payment'>
+export type NewOrder = Pick<Order, 'customer_name' | 'phone' | 'customer_email' | 'city' | 'address' | 'notes' | 'payment'>
 
 /* ---------------- helpers ---------------- */
 
@@ -106,6 +117,7 @@ export async function placeOrder(details: NewOrder, bag: { product: Product; qty
     order_number: newOrderNumber(),
     status: 'new' as const,
     ...details,
+    customer_email: details.customer_email || null,
     notes: details.notes || null,
     items,
     subtotal,
@@ -119,7 +131,7 @@ export async function placeOrder(details: NewOrder, bag: { product: Product; qty
   })
   if (!res.ok) await fail(res)
 
-  emailOwner(order).catch(() => {
+  emailOwner({ ...order, confirmation_emailed_at: null }).catch(() => {
     /* the order is saved even if the email fails */
   })
   return order
@@ -151,6 +163,7 @@ async function emailOwner(o: Omit<Order, 'created_at'>) {
       'Order number': o.order_number,
       Name: o.customer_name,
       Phone: o.phone,
+      Email: o.customer_email || '—',
       City: o.city,
       Address: o.address,
       Notes: o.notes || '—',
@@ -235,4 +248,47 @@ export async function setOrderStatus(id: string, status: OrderStatus) {
     body: JSON.stringify({ status }),
   })
   if (!res.ok) await fail(res)
+}
+
+/** Customer's private order link (works from the published site) */
+export const orderLink = (id: string) => `${window.location.origin}${window.location.pathname}#order/${id}`
+
+/**
+ * Emails the customer that their order is confirmed (EmailJS), then records
+ * the time so it isn't sent twice by accident.
+ */
+export async function emailCustomerConfirmed(o: Order) {
+  if (!customerEmailsReady()) throw new Error('not-set-up')
+  if (!o.customer_email) throw new Error('no-email')
+  const items = o.items.map((i) => `${i.qty} × ${i.name} — ${formatPrice(i.qty * i.price)}`).join('\n')
+  const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      service_id: EMAILJS_SERVICE_ID,
+      template_id: EMAILJS_TEMPLATE_ID,
+      user_id: EMAILJS_PUBLIC_KEY,
+      template_params: {
+        to_email: o.customer_email,
+        to_name: o.customer_name.split(' ')[0],
+        order_number: o.order_number,
+        items,
+        subtotal: formatPrice(Number(o.subtotal)),
+        payment: o.payment,
+        cliq_note: o.payment === 'CliQ' ? 'We will send you our CliQ alias to complete payment.' : 'Please have the amount ready in cash when your order arrives.',
+        address: `${o.address}, ${o.city}`,
+        order_link: orderLink(o.id),
+      },
+    }),
+  })
+  if (!res.ok) throw new Error(await res.text())
+
+  const sentAt = new Date().toISOString()
+  const save = await fetch(rest(`orders?id=eq.${encodeURIComponent(o.id)}`), {
+    method: 'PATCH',
+    headers: { ...headers(await token()), Prefer: 'return=minimal' },
+    body: JSON.stringify({ confirmation_emailed_at: sentAt }),
+  })
+  if (!save.ok) await fail(save)
+  return sentAt
 }

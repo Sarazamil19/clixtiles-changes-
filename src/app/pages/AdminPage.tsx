@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
-import { ChevronDown, Loader2, LogOut, Phone, RefreshCw, Search } from 'lucide-react'
+import { ChevronDown, Loader2, LogOut, Mail, MailCheck, Phone, RefreshCw, Search } from 'lucide-react'
 import { Logo } from '../components/Logo'
 import { WhatsAppIcon } from '../components/WhatsAppIcon'
 import { formatPrice } from '../data/products'
-import { ordersReady } from '../data/config'
+import { customerEmailsReady, ordersReady } from '../data/config'
 import {
   currentSession,
+  emailCustomerConfirmed,
   listOrders,
   setOrderStatus,
   signIn,
@@ -107,6 +108,7 @@ function Dashboard({ onSignedOut }: { onSignedOut: () => void }) {
   const [tab, setTab] = useState<Tab>('orders')
   const [filter, setFilter] = useState<Filter>('all')
   const [query, setQuery] = useState('')
+  const [notice, setNotice] = useState('')
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -128,15 +130,37 @@ function Dashboard({ onSignedOut }: { onSignedOut: () => void }) {
     return () => clearInterval(t)
   }, [load])
 
+  /** Emails the customer that their order is confirmed */
+  const sendConfirmation = async (o: Order) => {
+    setNotice('')
+    try {
+      const at = await emailCustomerConfirmed(o)
+      setOrders((os) => os.map((x) => (x.id === o.id ? { ...x, confirmation_emailed_at: at } : x)))
+      setNotice(`Confirmation email sent to ${o.customer_email}.`)
+    } catch (e) {
+      const m = e instanceof Error ? e.message : ''
+      if (m === 'signed-out') onSignedOut()
+      else if (m === 'not-set-up') setError('Customer emails aren’t set up yet — see SETUP-ORDERS.md, step 6.')
+      else if (m !== 'no-email') setError(`Couldn’t email ${o.customer_name}. Please try “Send confirmation email” again.`)
+    }
+  }
+
   const changeStatus = async (id: string, status: OrderStatus) => {
     const before = orders
+    const order = orders.find((o) => o.id === id)
     setOrders((os) => os.map((o) => (o.id === id ? { ...o, status } : o)))
+    setError('')
     try {
       await setOrderStatus(id, status)
     } catch (e) {
       setOrders(before)
       if (e instanceof Error && e.message === 'signed-out') onSignedOut()
       else setError('Couldn’t save the new status. Please try again.')
+      return
+    }
+    // Marking an order Confirmed emails the customer (once)
+    if (status === 'confirmed' && order?.customer_email && !order.confirmation_emailed_at && customerEmailsReady()) {
+      await sendConfirmation({ ...order, status })
     }
   }
 
@@ -151,7 +175,7 @@ function Dashboard({ onSignedOut }: { onSignedOut: () => void }) {
 
   const q = query.trim().toLowerCase()
   const match = (o: Order) =>
-    !q || [o.customer_name, o.phone, o.order_number, o.city].some((v) => v.toLowerCase().includes(q))
+    !q || [o.customer_name, o.phone, o.order_number, o.city, o.customer_email ?? ''].some((v) => v.toLowerCase().includes(q))
   const shown = orders.filter((o) => (filter === 'all' || o.status === filter) && match(o))
 
   return (
@@ -183,6 +207,7 @@ function Dashboard({ onSignedOut }: { onSignedOut: () => void }) {
       </div>
 
       {error && <p className="mt-4 rounded-xl bg-clix-red/10 px-4 py-3 text-sm font-semibold text-clix-red">{error}</p>}
+      {notice && <p className="mt-4 rounded-xl bg-clix-green/20 px-4 py-3 text-sm font-semibold">{notice}</p>}
 
       {tab === 'orders' ? (
         <>
@@ -199,7 +224,7 @@ function Dashboard({ onSignedOut }: { onSignedOut: () => void }) {
           </div>
           <div className="mt-4 space-y-3">
             {shown.map((o) => (
-              <OrderRow key={o.id} order={o} onStatus={(s) => changeStatus(o.id, s)} />
+              <OrderRow key={o.id} order={o} onStatus={(s) => changeStatus(o.id, s)} onEmail={() => sendConfirmation(o)} />
             ))}
             {!loading && shown.length === 0 && <Empty any={orders.length > 0} />}
           </div>
@@ -235,8 +260,14 @@ const waNumber = (phone: string) => {
   return d
 }
 
-function OrderRow({ order: o, onStatus }: { order: Order; onStatus: (s: OrderStatus) => void }) {
+function OrderRow({ order: o, onStatus, onEmail }: { order: Order; onStatus: (s: OrderStatus) => void; onEmail: () => Promise<void> }) {
   const [open, setOpen] = useState(o.status === 'new')
+  const [sending, setSending] = useState(false)
+  const email = async () => {
+    setSending(true)
+    await onEmail()
+    setSending(false)
+  }
   const date = new Date(o.created_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })
   const count = o.items.reduce((n, i) => n + i.qty, 0)
 
@@ -275,6 +306,7 @@ function OrderRow({ order: o, onStatus }: { order: Order; onStatus: (s: OrderSta
             <p className="text-xs font-bold tracking-wide text-clix-muted uppercase">Customer</p>
             <p className="font-bold">{o.customer_name}</p>
             <p>{o.phone}</p>
+            {o.customer_email && <p>{o.customer_email}</p>}
             <p>
               {o.address}, {o.city}
             </p>
@@ -295,6 +327,20 @@ function OrderRow({ order: o, onStatus }: { order: Order; onStatus: (s: OrderSta
                 <WhatsAppIcon /> WhatsApp
               </a>
             </div>
+            {o.customer_email && (
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                {o.confirmation_emailed_at && (
+                  <span className="flex items-center gap-1.5 text-xs font-semibold text-clix-muted">
+                    <MailCheck size={15} className="text-clix-green" />
+                    Confirmation emailed {new Date(o.confirmation_emailed_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}
+                  </span>
+                )}
+                <button onClick={email} disabled={sending} className="flex items-center gap-1.5 rounded-full border border-clix-line px-4 py-2 font-bold disabled:opacity-60">
+                  {sending ? <Loader2 size={15} className="animate-spin" /> : <Mail size={15} />}
+                  {o.confirmation_emailed_at ? 'Resend confirmation email' : 'Send confirmation email'}
+                </button>
+              </div>
+            )}
           </div>
           <div className="text-sm">
             <p className="text-xs font-bold tracking-wide text-clix-muted uppercase">Items</p>

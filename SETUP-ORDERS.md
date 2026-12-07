@@ -35,6 +35,40 @@ Orders are saved in **Supabase**, a free online database. You create the account
 2. Open your site link with **#admin** at the end (e.g. `https://your-site.com/#admin`), sign in → the order is there.
 3. **Email alerts:** the first order sends you an email from FormSubmit asking you to **activate**. Click it once; every order after that is emailed to you.
 
+## 6. Email customers when you confirm their order (EmailJS — free, 200 emails a month)
+1. Go to **emailjs.com** → **Sign up free**.
+2. **Email Services** → **Add New Service** → **Gmail** → **Connect account** → pick the Gmail the emails should come from → **Create service**. Copy the **Service ID**.
+3. **Email Templates** → **Create New Template**, then set:
+   - **To Email:** `{{to_email}}`
+   - **From Name:** `Clix-Tiles`
+   - **Reply To:** your email
+   - **Subject:** `Your Clix-Tiles order {{order_number}} is confirmed 🎉`
+   - **Content** (paste as is):
+     ```
+     Hi {{to_name}},
+
+     Great news — your Clix-Tiles order {{order_number}} is confirmed!
+
+     {{items}}
+
+     Total (excl. delivery): {{subtotal}}
+     Payment: {{payment}}
+     {{cliq_note}}
+
+     Delivering to: {{address}}
+     We'll contact you shortly with your delivery time and fee.
+
+     Track your order: {{order_link}}
+
+     Thank you for building with us!
+     Clix-Tiles
+     ```
+   **Save**, and copy the **Template ID**.
+4. **Account** → **General** → copy your **Public Key**.
+5. Send Claude the 3 values (Service ID, Template ID, Public Key), or paste them into `src/app/data/config.ts`.
+
+Customers type their email at checkout (it's optional). When you change an order to **Confirmed**, the email goes out automatically. You'll see “Confirmation emailed …” on the order, and a **Resend** button if needed. Orders without an email don't get one — call or WhatsApp them instead.
+
 ## Using the dashboard
 - **Orders**: newest first. Filter by status, search by name, phone or order number. Tap an order to see the customer, address, items, and Call / WhatsApp buttons. Change the status from the coloured dropdown — the customer sees it on their order page.
 - **Customers**: everyone who ordered, with how many orders and how much they spent.

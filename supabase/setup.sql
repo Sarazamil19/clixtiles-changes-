@@ -14,6 +14,8 @@ create table if not exists public.orders (
                  check (status in ('new', 'confirmed', 'out_for_delivery', 'delivered')),
   customer_name  text not null check (char_length(customer_name) between 1 and 120),
   phone          text not null check (char_length(phone) between 6 and 30),
+  customer_email text check (customer_email is null or (char_length(customer_email) <= 200 and customer_email like '%_@_%')),
+  confirmation_emailed_at timestamptz,
   city           text not null check (char_length(city) between 1 and 60),
   address        text not null check (char_length(address) between 1 and 300),
   notes          text check (notes is null or char_length(notes) <= 500),
@@ -22,6 +24,11 @@ create table if not exists public.orders (
   subtotal       numeric(10, 2) not null check (subtotal >= 0),
   savings        numeric(10, 2) not null default 0 check (savings >= 0)
 );
+
+-- If you ran an earlier version of this file, these add the new email columns
+alter table public.orders add column if not exists customer_email text
+  check (customer_email is null or (char_length(customer_email) <= 200 and customer_email like '%_@_%'));
+alter table public.orders add column if not exists confirmation_emailed_at timestamptz;
 
 create index if not exists orders_created_at_idx on public.orders (created_at desc);
 
@@ -57,7 +64,7 @@ alter table public.admins enable row level security;  -- no policies: nobody can
 drop policy if exists "visitors can place new orders" on public.orders;
 create policy "visitors can place new orders" on public.orders
   for insert to anon, authenticated
-  with check (status = 'new');
+  with check (status = 'new' and confirmation_emailed_at is null);
 
 drop policy if exists "owner can read orders" on public.orders;
 create policy "owner can read orders" on public.orders

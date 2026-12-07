@@ -2,6 +2,21 @@
 
 Files to copy into Figma Make. Every path matches the project exactly: create (or replace) the file at the same path and paste its contents.
 
+## Update 7 — email the customer when you confirm their order
+
+Checkout has a new (optional) email field. When you change an order to **Confirmed** in the dashboard, the customer automatically gets a “your order is confirmed” email with their items, total, payment info and order link. Set up EmailJS once — **SETUP-ORDERS.md, step 6**.
+
+### Changed files (replace the whole file)
+- `src/app/data/config.ts` — 3 new EmailJS settings.
+- `src/app/data/orders.ts` — saves the customer's email; sends the confirmation email.
+- `src/app/components/CheckoutModal.tsx` — email field.
+- `src/app/pages/AdminPage.tsx` — sends the email when you pick “Confirmed”; shows the customer's email, “Confirmation emailed …” and a Send/Resend button.
+- `src/app/pages/OrderPage.tsx` — says “We’ve received your order” (it's not confirmed until you confirm it).
+- `supabase/setup.sql` — two new columns (safe to re-run if you already ran it).
+- `SETUP-ORDERS.md` — new step 6.
+
+---
+
 ## Update 6 — saved orders, confirmation page, owner dashboard, WhatsApp number
 
 Checkout now saves every order (customer details + items + status) to your Supabase database, shows the customer a confirmation page with their order number and status, emails you, and gives you a dashboard at **#admin**. **Follow SETUP-ORDERS.md once** to connect it.

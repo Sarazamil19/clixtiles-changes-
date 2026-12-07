@@ -31,3 +31,13 @@ export const SUPABASE_ANON_KEY = '' // the long "anon public" key
 export const ORDER_EMAIL = '' // e.g. 'orders@clixtiles.com'
 
 export const ordersReady = () => Boolean(SUPABASE_URL && SUPABASE_ANON_KEY)
+
+/* ---------------- Customer emails (EmailJS — free, sends from your Gmail) ----------------
+ * When you mark an order "Confirmed" in the dashboard, the customer gets an email.
+ * Paste the 3 values from emailjs.com (steps in SETUP-ORDERS.md).
+ */
+export const EMAILJS_SERVICE_ID = '' // e.g. 'service_ab12cd3'
+export const EMAILJS_TEMPLATE_ID = '' // e.g. 'template_xy45z'
+export const EMAILJS_PUBLIC_KEY = '' // Account → General → Public key
+
+export const customerEmailsReady = () => Boolean(EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY)
