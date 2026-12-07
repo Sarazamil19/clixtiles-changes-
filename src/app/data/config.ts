@@ -23,8 +23,8 @@ export function whatsappLink(message: string) {
  * The "anon public" key is safe to put here: the database rules in
  * supabase/setup.sql only let visitors ADD orders, never read them.
  */
-export const SUPABASE_URL = '' // e.g. 'https://abcdefgh.supabase.co'
-export const SUPABASE_ANON_KEY = '' // the long "anon public" key
+export const SUPABASE_URL = 'https://kwyvhorcmupzhbdnjqsu.supabase.co'
+export const SUPABASE_ANON_KEY = 'sb_publishable_HsrutNJ9j4guv2fb6cnI8g_t2mnkoFU' // publishable key (safe to be public)
 
 // Every new order is emailed here (via formsubmit.co — free, no account).
 // The first order sends you a one-time "activate" email; click it once.

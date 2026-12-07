@@ -64,12 +64,15 @@ export type NewOrder = Pick<Order, 'customer_name' | 'phone' | 'customer_email' 
 
 const rest = (path: string) => `${SUPABASE_URL}/rest/v1/${path}`
 
+/**
+ * The project key always goes in `apikey`. `Authorization` carries only a
+ * signed-in user's token — new `sb_publishable_` keys aren't tokens and are
+ * rejected there. (Old-style `eyJ…` anon keys still work either way.)
+ */
 function headers(token?: string): Record<string, string> {
-  return {
-    apikey: SUPABASE_ANON_KEY,
-    Authorization: `Bearer ${token ?? SUPABASE_ANON_KEY}`,
-    'Content-Type': 'application/json',
-  }
+  const h: Record<string, string> = { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' }
+  if (token) h.Authorization = `Bearer ${token}`
+  return h
 }
 
 async function fail(res: Response): Promise<never> {
