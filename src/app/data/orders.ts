@@ -1,0 +1,238 @@
+/**
+ * Orders: saved to Supabase through its REST API (no extra packages needed).
+ * - Customers can only ADD an order and look up their own order by its private link.
+ * - Only the owner (signed in, and listed in the `admins` table) can read and update orders.
+ * Database rules live in supabase/setup.sql.
+ */
+import { ORDER_EMAIL, SUPABASE_ANON_KEY, SUPABASE_URL } from './config'
+import { formatPrice, type Product } from './products'
+
+export const STATUSES = ['new', 'confirmed', 'out_for_delivery', 'delivered'] as const
+export type OrderStatus = (typeof STATUSES)[number]
+
+export const statusLabel: Record<OrderStatus, string> = {
+  new: 'New',
+  confirmed: 'Confirmed',
+  out_for_delivery: 'Out for delivery',
+  delivered: 'Delivered',
+}
+
+export const statusColor: Record<OrderStatus, string> = {
+  new: 'bg-clix-red text-white',
+  confirmed: 'bg-clix-purple text-white',
+  out_for_delivery: 'bg-clix-orange text-clix-ink',
+  delivered: 'bg-clix-green text-clix-ink',
+}
+
+export type OrderItem = { id: string; name: string; qty: number; price: number; compareAt?: number }
+
+export type Order = {
+  id: string
+  order_number: string
+  created_at: string
+  status: OrderStatus
+  customer_name: string
+  phone: string
+  city: string
+  address: string
+  notes: string | null
+  payment: 'Cash on delivery' | 'CliQ'
+  items: OrderItem[]
+  subtotal: number
+  savings: number
+}
+
+/** What a customer can see on their confirmation link (no phone or address). */
+export type PublicOrder = Pick<Order, 'order_number' | 'created_at' | 'status' | 'city' | 'payment' | 'items' | 'subtotal' | 'savings'> & {
+  first_name: string
+}
+
+export type NewOrder = Pick<Order, 'customer_name' | 'phone' | 'city' | 'address' | 'notes' | 'payment'>
+
+/* ---------------- helpers ---------------- */
+
+const rest = (path: string) => `${SUPABASE_URL}/rest/v1/${path}`
+
+function headers(token?: string): Record<string, string> {
+  return {
+    apikey: SUPABASE_ANON_KEY,
+    Authorization: `Bearer ${token ?? SUPABASE_ANON_KEY}`,
+    'Content-Type': 'application/json',
+  }
+}
+
+async function fail(res: Response): Promise<never> {
+  let msg = `${res.status}`
+  try {
+    const body = await res.json()
+    msg = body.message || body.error_description || body.msg || msg
+  } catch {
+    /* not JSON */
+  }
+  throw new Error(msg)
+}
+
+function newId() {
+  if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) return crypto.randomUUID()
+  // Fallback for very old browsers
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0
+    return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16)
+  })
+}
+
+/** Short, readable order number, e.g. CT-7K3QX9 */
+function newOrderNumber() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+  let s = ''
+  for (let i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)]
+  return `CT-${s}`
+}
+
+/* ---------------- customers ---------------- */
+
+export async function placeOrder(details: NewOrder, bag: { product: Product; qty: number }[]) {
+  const items: OrderItem[] = bag.map(({ product, qty }) => ({
+    id: product.id,
+    name: product.name,
+    qty,
+    price: product.price,
+    ...(product.compareAt ? { compareAt: product.compareAt } : {}),
+  }))
+  const subtotal = items.reduce((n, i) => n + i.qty * i.price, 0)
+  const savings = items.reduce((n, i) => n + (i.compareAt ? (i.compareAt - i.price) * i.qty : 0), 0)
+  const order = {
+    id: newId(),
+    order_number: newOrderNumber(),
+    status: 'new' as const,
+    ...details,
+    notes: details.notes || null,
+    items,
+    subtotal,
+    savings,
+  }
+
+  const res = await fetch(rest('orders'), {
+    method: 'POST',
+    headers: { ...headers(), Prefer: 'return=minimal' },
+    body: JSON.stringify(order),
+  })
+  if (!res.ok) await fail(res)
+
+  emailOwner(order).catch(() => {
+    /* the order is saved even if the email fails */
+  })
+  return order
+}
+
+/** Customer's own order, looked up by its private id */
+export async function getPublicOrder(id: string): Promise<PublicOrder | null> {
+  const res = await fetch(rest('rpc/get_order'), {
+    method: 'POST',
+    headers: headers(),
+    body: JSON.stringify({ p_id: id }),
+  })
+  if (!res.ok) await fail(res)
+  const rows = (await res.json()) as PublicOrder[]
+  return rows[0] ?? null
+}
+
+/** Sends the owner an email for each new order (formsubmit.co) */
+async function emailOwner(o: Omit<Order, 'created_at'>) {
+  if (!ORDER_EMAIL) return
+  const items = o.items.map((i) => `${i.qty} × ${i.name} — ${formatPrice(i.qty * i.price)}`).join('\n')
+  await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(ORDER_EMAIL)}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      _subject: `New Clix-Tiles order ${o.order_number} — ${formatPrice(o.subtotal)}`,
+      _template: 'table',
+      _captcha: 'false',
+      'Order number': o.order_number,
+      Name: o.customer_name,
+      Phone: o.phone,
+      City: o.city,
+      Address: o.address,
+      Notes: o.notes || '—',
+      Payment: o.payment,
+      Items: items,
+      'Subtotal (excl. delivery)': formatPrice(o.subtotal),
+    }),
+  })
+}
+
+/* ---------------- owner (dashboard) ---------------- */
+
+const SESSION_KEY = 'clix-admin-session'
+type Session = { access_token: string; refresh_token: string; expires_at: number; email: string }
+
+function saveSession(s: Session | null) {
+  try {
+    if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s))
+    else localStorage.removeItem(SESSION_KEY)
+  } catch {
+    /* storage unavailable — stays signed in for this visit only */
+  }
+  memorySession = s
+}
+
+let memorySession: Session | null = null
+
+export function currentSession(): Session | null {
+  if (memorySession) return memorySession
+  try {
+    const raw = localStorage.getItem(SESSION_KEY)
+    memorySession = raw ? JSON.parse(raw) : null
+  } catch {
+    memorySession = null
+  }
+  return memorySession
+}
+
+async function auth(grant: 'password' | 'refresh_token', body: object): Promise<Session> {
+  const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=${grant}`, {
+    method: 'POST',
+    headers: { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  if (!res.ok) await fail(res)
+  const data = await res.json()
+  const s: Session = {
+    access_token: data.access_token,
+    refresh_token: data.refresh_token,
+    expires_at: Date.now() + data.expires_in * 1000,
+    email: data.user?.email ?? '',
+  }
+  saveSession(s)
+  return s
+}
+
+export const signIn = (email: string, password: string) => auth('password', { email, password })
+export const signOut = () => saveSession(null)
+
+async function token(): Promise<string> {
+  const s = currentSession()
+  if (!s) throw new Error('signed-out')
+  if (Date.now() < s.expires_at - 60_000) return s.access_token
+  try {
+    return (await auth('refresh_token', { refresh_token: s.refresh_token })).access_token
+  } catch {
+    signOut()
+    throw new Error('signed-out')
+  }
+}
+
+export async function listOrders(): Promise<Order[]> {
+  const res = await fetch(rest('orders?select=*&order=created_at.desc'), { headers: headers(await token()) })
+  if (!res.ok) await fail(res)
+  return res.json()
+}
+
+export async function setOrderStatus(id: string, status: OrderStatus) {
+  const res = await fetch(rest(`orders?id=eq.${encodeURIComponent(id)}`), {
+    method: 'PATCH',
+    headers: { ...headers(await token()), Prefer: 'return=minimal' },
+    body: JSON.stringify({ status }),
+  })
+  if (!res.ok) await fail(res)
+}

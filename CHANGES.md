@@ -2,6 +2,26 @@
 
 Files to copy into Figma Make. Every path matches the project exactly: create (or replace) the file at the same path and paste its contents.
 
+## Update 6 — saved orders, confirmation page, owner dashboard, WhatsApp number
+
+Checkout now saves every order (customer details + items + status) to your Supabase database, shows the customer a confirmation page with their order number and status, emails you, and gives you a dashboard at **#admin**. **Follow SETUP-ORDERS.md once** to connect it.
+
+### New files (create them at exactly these paths)
+- `src/app/data/orders.ts` — saving orders, order lookup, dashboard sign-in, status changes, email alert.
+- `src/app/pages/OrderPage.tsx` — customer confirmation page (order number, status steps, items, “copy my order link”).
+- `src/app/pages/AdminPage.tsx` — owner dashboard: sign in, orders with status dropdown, search, filters, totals, customers list.
+- `supabase/setup.sql` — run once in Supabase (not part of the website).
+- `SETUP-ORDERS.md` — step-by-step setup guide (not part of the website).
+
+### Changed files (replace the whole file)
+- `src/app/data/config.ts` — your WhatsApp number (971553679676) and the 3 order settings to fill in.
+- `src/app/store.tsx` — new pages: order confirmation (#order/…) and dashboard (#admin).
+- `src/app/App.tsx` — shows the two new pages.
+- `src/app/components/CheckoutModal.tsx` — “Place order” saves the order and opens the confirmation page (no WhatsApp step).
+- `src/app/components/BagDrawer.tsx` — “Order via WhatsApp” is now “Questions? Chat with us”, so every order goes through checkout and into your dashboard.
+
+---
+
 ## Update 5 — hero redesign, same-day delivery
 
 ### Changed files (replace the whole file)

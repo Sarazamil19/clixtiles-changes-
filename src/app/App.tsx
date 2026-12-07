@@ -6,9 +6,15 @@ import { CheckoutModal } from './components/CheckoutModal'
 import { HomePage } from './pages/HomePage'
 import { ShopPage } from './pages/ShopPage'
 import { ProductPage } from './pages/ProductPage'
+import { OrderPage } from './pages/OrderPage'
+import { AdminPage } from './pages/AdminPage'
 
 function Screens() {
   const { route } = useStore()
+
+  // The owner dashboard has its own simple layout (no shop header or footer)
+  if (route.page === 'admin') return <AdminPage />
+
   return (
     <div className="min-h-screen bg-clix-base font-sans text-clix-ink">
       <AnnouncementBar />
@@ -17,6 +23,7 @@ function Screens() {
         {route.page === 'home' && <HomePage />}
         {route.page === 'shop' && <ShopPage />}
         {route.page === 'product' && <ProductPage key={route.id} id={route.id} />}
+        {route.page === 'order' && <OrderPage key={route.id} id={route.id} />}
       </main>
       <Footer />
       <BagDrawer />

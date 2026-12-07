@@ -91,12 +91,12 @@ export function BagDrawer() {
                 <Lock size={18} /> Checkout
               </button>
               <a
-                href={whatsappLink(orderMessage(bag, subtotal))}
+                href={whatsappLink('Hi Clix-Tiles! I have a question about my order.')}
                 target="_blank"
                 rel="noreferrer"
                 className="flex w-full items-center justify-center gap-2 rounded-full border border-clix-line bg-white py-3.5 font-bold"
               >
-                <WhatsAppIcon /> Order via WhatsApp
+                <WhatsAppIcon /> Questions? Chat with us
               </a>
               <p className="pt-1 text-center text-xs text-clix-muted md:text-[13px]">Pay with cash on delivery or CliQ</p>
             </div>

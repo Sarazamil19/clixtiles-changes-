@@ -1,44 +1,54 @@
 import { useState, type FormEvent } from 'react'
-import { CheckCircle2, X } from 'lucide-react'
+import { Loader2, X } from 'lucide-react'
 import { useStore } from '../store'
 import { formatPrice } from '../data/products'
 import { jordanCities } from '../data/content'
-import { whatsappLink } from '../data/config'
-import { orderMessage } from './BagDrawer'
+import { ordersReady } from '../data/config'
+import { placeOrder } from '../data/orders'
 
 type Payment = 'Cash on delivery' | 'CliQ'
 
 /**
- * Simple checkout: collects delivery details and sends the order to the
- * Clix-Tiles WhatsApp. Payment is cash on delivery or CliQ — no card payments.
+ * Checkout: collects delivery details, saves the order to the Clix-Tiles
+ * dashboard and opens the confirmation page.
+ * Payment is cash on delivery or CliQ — no card payments.
  */
 export function CheckoutModal() {
-  const { checkoutOpen, setCheckoutOpen, bag, subtotal, clearBag } = useStore()
+  const { checkoutOpen, setCheckoutOpen, bag, subtotal, clearBag, go } = useStore()
   const [payment, setPayment] = useState<Payment>('Cash on delivery')
-  const [sent, setSent] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
   if (!checkoutOpen) return null
 
   const close = () => {
+    if (saving) return
     setCheckoutOpen(false)
-    setSent(false)
+    setError('')
   }
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (!ordersReady()) {
+      setError('Online ordering is being set up — please try again soon.')
+      return
+    }
     const f = new FormData(e.currentTarget)
-    const details = [
-      `Name: ${f.get('name')}`,
-      `Phone: ${f.get('phone')}`,
-      `City: ${f.get('city')}`,
-      `Address: ${f.get('address')}`,
-      f.get('notes') ? `Notes: ${f.get('notes')}` : '',
-      `Payment: ${payment}`,
-    ]
-      .filter(Boolean)
-      .join('\n')
-    window.open(whatsappLink(`${orderMessage(bag, subtotal)}\n\n${details}`), '_blank', 'noopener')
-    clearBag()
-    setSent(true)
+    const text = (k: string) => String(f.get(k) ?? '').trim()
+    setSaving(true)
+    setError('')
+    try {
+      const order = await placeOrder(
+        { customer_name: text('name'), phone: text('phone'), city: text('city'), address: text('address'), notes: text('notes'), payment },
+        bag,
+      )
+      clearBag()
+      setCheckoutOpen(false)
+      go({ page: 'order', id: order.id })
+    } catch {
+      setError('Sorry, we couldn’t place your order. Please check your connection and try again.')
+    } finally {
+      setSaving(false)
+    }
   }
 
   const field = 'w-full rounded-xl border border-clix-line bg-white px-4 py-3 text-base outline-none focus:border-clix-purple'
@@ -48,32 +58,22 @@ export function CheckoutModal() {
       <button className="absolute inset-0 bg-clix-ink/45" aria-label="Close checkout" onClick={close} />
       <div className="relative max-h-[92vh] w-full overflow-y-auto rounded-t-3xl bg-clix-base p-5 md:max-w-[520px] md:rounded-3xl md:p-8">
         <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-bold md:text-[28px]">{sent ? 'Order sent' : 'Checkout'}</h2>
+          <h2 className="text-2xl font-bold md:text-[28px]">Checkout</h2>
           <button onClick={close} aria-label="Close">
             <X size={22} />
           </button>
         </div>
 
-        {sent ? (
-          <div className="flex flex-col items-center gap-3 py-10 text-center">
-            <CheckCircle2 size={48} className="text-clix-green" />
-            <p className="text-lg font-bold">Thank you! Your order is on its way to us on WhatsApp.</p>
-            <p className="text-sm text-clix-muted">We’ll confirm your order and delivery fee shortly. If you chose CliQ, we’ll send our CliQ alias with the confirmation.</p>
-            <button onClick={close} className="mt-4 rounded-full bg-clix-purple px-8 py-3.5 font-bold text-white">
-              Done
-            </button>
-          </div>
-        ) : (
-          <form onSubmit={submit} className="mt-5 space-y-3">
-            <input name="name" required placeholder="Full name" className={field} autoComplete="name" />
-            <input name="phone" required type="tel" placeholder="Phone number (07X XXX XXXX)" className={field} autoComplete="tel" />
+        <form onSubmit={submit} className="mt-5 space-y-3">
+            <input name="name" required maxLength={120} placeholder="Full name" className={field} autoComplete="name" />
+            <input name="phone" required type="tel" minLength={7} maxLength={30} placeholder="Phone number (07X XXX XXXX)" className={field} autoComplete="tel" />
             <select name="city" required defaultValue="Amman" className={field}>
               {jordanCities.map((c) => (
                 <option key={c}>{c}</option>
               ))}
             </select>
-            <input name="address" required placeholder="Area, street, building" className={field} autoComplete="street-address" />
-            <textarea name="notes" placeholder="Notes (optional)" rows={2} className={field} />
+            <input name="address" required maxLength={300} placeholder="Area, street, building" className={field} autoComplete="street-address" />
+            <textarea name="notes" maxLength={500} placeholder="Notes (optional)" rows={2} className={field} />
 
             <fieldset className="pt-2">
               <legend className="mb-2 text-sm font-bold">Payment</legend>
@@ -92,11 +92,15 @@ export function CheckoutModal() {
               <span>{formatPrice(subtotal)}</span>
             </div>
             <p className="text-xs text-clix-muted">Delivery fee is confirmed with your order.</p>
-            <button disabled={bag.length === 0} className="w-full rounded-full bg-clix-purple py-4 font-bold text-white disabled:opacity-50">
-              Place order via WhatsApp
+            {error && <p className="rounded-xl bg-clix-red/10 px-4 py-3 text-sm font-semibold text-clix-red">{error}</p>}
+            <button
+              disabled={bag.length === 0 || saving}
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-clix-purple py-4 font-bold text-white disabled:opacity-50"
+            >
+              {saving && <Loader2 size={18} className="animate-spin" />}
+              {saving ? 'Placing your order…' : 'Place order'}
             </button>
           </form>
-        )}
       </div>
     </div>
   )

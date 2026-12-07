@@ -7,6 +7,8 @@ export type Route =
   | { page: 'home'; anchor?: string }
   | { page: 'shop'; filter?: ShopFilter }
   | { page: 'product'; id: string }
+  | { page: 'order'; id: string } // customer's confirmation page — link: #order/<id>
+  | { page: 'admin' } // owner dashboard — link: #admin
 
 export type ShopFilter = 'all' | 'building' | 'ball-run' | 'car-track' | 'mini' | 'new'
 
@@ -43,8 +45,23 @@ function loadBag(): { id: string; qty: number }[] {
   }
 }
 
+/** Pages that have their own link, so they can be bookmarked or shared */
+function routeFromHash(): Route | null {
+  const h = window.location.hash.replace(/^#\/?/, '')
+  if (h === 'admin') return { page: 'admin' }
+  const m = h.match(/^order\/([0-9a-f-]{36})$/i)
+  if (m) return { page: 'order', id: m[1] }
+  return null
+}
+
+function hashFor(r: Route) {
+  if (r.page === 'admin') return '#admin'
+  if (r.page === 'order') return `#order/${r.id}`
+  return ''
+}
+
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [route, setRoute] = useState<Route>({ page: 'home' })
+  const [route, setRoute] = useState<Route>(() => routeFromHash() ?? { page: 'home' })
   const [lines, setLines] = useState<{ id: string; qty: number }[]>(loadBag)
   const [bagOpen, setBagOpen] = useState(false)
   const [checkoutOpen, setCheckoutOpen] = useState(false)
@@ -57,9 +74,25 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
   }, [lines])
 
+  // Typing #admin or opening an order link while the site is open
+  useEffect(() => {
+    const onHash = () => {
+      const r = routeFromHash()
+      if (r) setRoute(r)
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
   const go = useCallback((r: Route) => {
     setRoute(r)
     setBagOpen(false)
+    try {
+      const url = window.location.pathname + window.location.search + hashFor(r)
+      window.history.replaceState(null, '', url)
+    } catch {
+      /* some previews block history changes — navigation still works */
+    }
     if (r.page === 'home' && r.anchor) {
       requestAnimationFrame(() => document.getElementById(r.anchor!)?.scrollIntoView({ behavior: 'smooth' }))
     } else {
