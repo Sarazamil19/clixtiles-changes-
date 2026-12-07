@@ -57,6 +57,13 @@ language sql stable security definer set search_path = public as $$
   );
 $$;
 
+-- Let the website reach the orders table (the rules below decide exactly what each person can do)
+grant usage on schema public to anon, authenticated;
+grant insert on public.orders to anon, authenticated;
+grant select, update on public.orders to authenticated;
+revoke all on public.admins from anon, authenticated;
+grant execute on function public.is_admin() to authenticated;
+
 -- Security rules
 alter table public.orders enable row level security;
 alter table public.admins enable row level security;  -- no policies: nobody can read it from the website
