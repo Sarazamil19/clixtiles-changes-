@@ -25,6 +25,8 @@ type Store = {
   bagOpen: boolean
   setBagOpen: (v: boolean) => void
   addToBag: (id: string, qty?: number) => void
+  /** Adds to the bag and goes straight to checkout */
+  buyNow: (id: string, qty?: number) => void
   setQty: (id: string, qty: number) => void
   removeFromBag: (id: string) => void
   clearBag: () => void
@@ -109,6 +111,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setBagOpen(true)
   }, [])
 
+  const buyNow = useCallback((id: string, qty = 1) => {
+    setLines((prev) => {
+      const found = prev.find((l) => l.id === id)
+      if (found) return prev.map((l) => (l.id === id ? { ...l, qty: Math.max(l.qty, qty) } : l))
+      return [...prev, { id, qty }]
+    })
+    setBagOpen(false)
+    setCheckoutOpen(true)
+  }, [])
+
   const setQty = useCallback((id: string, qty: number) => {
     setLines((prev) => (qty <= 0 ? prev.filter((l) => l.id !== id) : prev.map((l) => (l.id === id ? { ...l, qty } : l))))
   }, [])
@@ -142,6 +154,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         bagOpen,
         setBagOpen,
         addToBag,
+        buyNow,
         setQty,
         removeFromBag,
         clearBag,

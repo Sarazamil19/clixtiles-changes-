@@ -2,18 +2,17 @@ import { useRef, useState } from 'react'
 import { Banknote, ChevronLeft, Heart, Minus, Plus, ShieldCheck, Truck } from 'lucide-react'
 import { ImageWithFallback } from '../components/figma/ImageWithFallback'
 import { ProductCard } from '../components/ProductCard'
-import { WhatsAppIcon } from '../components/WhatsAppIcon'
 import { Price } from '../components/Price'
 import { formatPrice, getProduct, products } from '../data/products'
 import { img, showWhole, type ImageKey } from '../data/images'
-import { whatsappLink } from '../data/config'
+import { DEFAULT_DELIVERY_FEE, DELIVERY_FEES } from '../data/config'
 import { useStore } from '../store'
 
 const wrap = 'mx-auto max-w-[1440px] px-5 md:px-12'
 const factColors = ['text-clix-purple', 'text-clix-green', 'text-clix-orange', 'text-clix-red']
 
 export function ProductPage({ id }: { id: string }) {
-  const { go, addToBag } = useStore()
+  const { go, addToBag, buyNow } = useStore()
   const product = getProduct(id)
   const [qty, setQty] = useState(1)
   const [slide, setSlide] = useState(0)
@@ -127,18 +126,16 @@ export function ProductPage({ id }: { id: string }) {
               <Heart size={20} className="text-clix-red" />
             </button>
           </div>
-          <a
-            href={whatsappLink(`Hi Clix-Tiles! I’d like to order ${qty} × ${product.name} (${formatPrice(product.price * qty)}).`)}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-2.5 flex h-[52px] items-center justify-center gap-2 rounded-full border border-clix-line bg-white font-bold md:h-14"
+          <button
+            onClick={() => buyNow(product.id, qty)}
+            className="mt-2.5 h-[52px] w-full rounded-full bg-clix-ink font-bold text-white hover:opacity-90 md:h-14"
           >
-            <WhatsAppIcon /> Order on WhatsApp
-          </a>
+            Buy now
+          </button>
 
           <ul className="mt-5 space-y-3 rounded-2xl bg-white p-4 text-[13px] font-semibold md:mt-6 md:p-5 md:text-sm">
             <li className="flex items-center gap-3">
-              <Truck size={18} className="text-clix-purple" /> Fast delivery across Jordan · 1–3 days
+              <Truck size={18} className="text-clix-purple" /> Delivery across Jordan · 1–3 days · from {formatPrice(DEFAULT_DELIVERY_FEE)}
             </li>
             <li className="flex items-center gap-3">
               <Banknote size={18} className="text-clix-purple" /> Pay by cash on delivery or CliQ
@@ -152,8 +149,8 @@ export function ProductPage({ id }: { id: string }) {
             {[
               ['What’s inside', product.inside],
               ['Safety & materials', '100% non-toxic, BPA-free, food-grade ABS plastic. Magnets are sealed with ultrasonic welding and secured with rivets. Tested to ASTM F963-17, EN71 and AS/NZS ISO 8124. Suitable for ages 3+.'],
-              ['Delivery & payment', 'We deliver across Jordan in 1–3 days. The delivery fee is confirmed with your order. Pay by cash on delivery or CliQ.'],
-              ['How to order', 'Add your set to the bag and check out, or tap “Order on WhatsApp” and we’ll take care of the rest.'],
+              ['Delivery & payment', `We deliver across Jordan in 1–3 days. Delivery is ${formatPrice(DEFAULT_DELIVERY_FEE)}${DELIVERY_FEES.Aqaba ? ` (${formatPrice(DELIVERY_FEES.Aqaba)} to Aqaba)` : ''} and is added at checkout. Pay by cash on delivery or CliQ.`],
+              ['How to order', 'Tap “Add to bag” and check out, or “Buy now” to go straight to checkout. Choose cash on delivery or CliQ — we’ll contact you to arrange delivery.'],
             ].map(([t, body], i) => (
               <details key={t} open={i === 0} className="group border-t border-clix-line py-4 md:py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between font-bold md:text-base">

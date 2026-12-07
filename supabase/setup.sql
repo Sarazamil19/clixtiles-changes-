@@ -22,7 +22,9 @@ create table if not exists public.orders (
   payment        text not null check (payment in ('Cash on delivery', 'CliQ')),
   items          jsonb not null check (jsonb_typeof(items) = 'array' and jsonb_array_length(items) between 1 and 50),
   subtotal       numeric(10, 2) not null check (subtotal >= 0),
-  savings        numeric(10, 2) not null default 0 check (savings >= 0)
+  savings        numeric(10, 2) not null default 0 check (savings >= 0),
+  delivery_fee   numeric(10, 2) not null default 0 check (delivery_fee >= 0 and delivery_fee <= 50),
+  total          numeric(10, 2) check (total is null or total >= 0)
 );
 
 -- If you ran an earlier version of this file, these add the new email columns
@@ -86,14 +88,15 @@ create policy "owner can update orders" on public.orders
 
 -- A customer can see their own order (from their private link) —
 -- only the order, never the phone number or address.
-create or replace function public.get_order(p_id uuid)
+drop function if exists public.get_order(uuid);
+create function public.get_order(p_id uuid)
 returns table (
   order_number text, created_at timestamptz, status text, city text, payment text,
-  items jsonb, subtotal numeric, savings numeric, first_name text
+  items jsonb, subtotal numeric, savings numeric, delivery_fee numeric, total numeric, first_name text
 )
 language sql stable security definer set search_path = public as $$
   select order_number, created_at, status, city, payment, items, subtotal, savings,
-         split_part(customer_name, ' ', 1)
+         delivery_fee, total, split_part(customer_name, ' ', 1)
   from public.orders where id = p_id;
 $$;
 

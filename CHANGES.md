@@ -2,6 +2,32 @@
 
 Files to copy into Figma Make. Every path matches the project exactly: create (or replace) the file at the same path and paste its contents.
 
+## Update 9 — quick add, Buy now, built-to-last section, bag suggestions, CliQ, delivery fees
+
+**Before copying files: run `supabase/update-delivery-fees.sql` once in Supabase (SQL Editor), and update the two EmailJS templates (see SETUP-ORDERS.md).**
+
+- Product cards: small round “add to bag” button on every product picture.
+- Product page: “Order on WhatsApp” removed; “Buy now” added under “Add to bag”.
+- Home page: new “Magnetic tiles, built to last” section — floating purple tile + swipeable feature cards.
+- Bag: “You might also like” list with one-tap “+ Add”; delivery price shown.
+- Delivery fees: JD 3 (Amman and other cities), JD 4 (Aqaba) — added at checkout, saved with the order, shown everywhere.
+- CliQ: thank-you page shows alias **saraalzami** (Sara Alzamil), the exact amount, a Copy button and “Send payment screenshot on WhatsApp”. The confirmation email repeats the CliQ details.
+- Thank-you page: “check your Spam folder” note. Dashboard: shows EmailJS's reason if an email fails.
+
+### New files
+- `public/images/tile-big-square.png` (served from GitHub — nothing to copy)
+- `supabase/update-delivery-fees.sql` (run in Supabase — not part of the website)
+
+### Changed files (replace the whole file)
+- `src/styles/theme.css`
+- `src/app/store.tsx`
+- `src/app/data/config.ts`, `images.ts`, `orders.ts`
+- `src/app/components/ProductCard.tsx`, `BagDrawer.tsx`, `CheckoutModal.tsx`
+- `src/app/components/sections/HomeSections.tsx`
+- `src/app/pages/HomePage.tsx`, `ProductPage.tsx`, `OrderPage.tsx`, `AdminPage.tsx`
+
+---
+
 ## Update 8 — new-order alerts by EmailJS
 
 New-order alerts to you now go through EmailJS (FormSubmit didn't deliver from the preview).

@@ -58,6 +58,7 @@ const files = {
 
   // Hero + more car track
   heroGirlClick: 'hero-girl-click.jpg',
+  tileBigSquare: 'tile-big-square.png',
   carTrackBoyBridge: 'car-track-boy-bridge.jpg',
   carTrackShelf: 'car-track-shelf.jpg',
   carTrackGirl: 'car-track-girl.jpg',

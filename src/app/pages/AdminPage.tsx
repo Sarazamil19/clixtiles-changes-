@@ -9,6 +9,7 @@ import {
   currentSession,
   emailCustomerConfirmed,
   listOrders,
+  orderTotal,
   setOrderStatus,
   signIn,
   signOut,
@@ -177,8 +178,8 @@ function Dashboard({ onSignedOut }: { onSignedOut: () => void }) {
     return c
   }, [orders])
 
-  const delivered = orders.filter((o) => o.status === 'delivered').reduce((n, o) => n + Number(o.subtotal), 0)
-  const open = orders.filter((o) => o.status !== 'delivered').reduce((n, o) => n + Number(o.subtotal), 0)
+  const delivered = orders.filter((o) => o.status === 'delivered').reduce((n, o) => n + orderTotal(o), 0)
+  const open = orders.filter((o) => o.status !== 'delivered').reduce((n, o) => n + orderTotal(o), 0)
 
   const q = query.trim().toLowerCase()
   const match = (o: Order) =>
@@ -292,7 +293,7 @@ function OrderRow({ order: o, onStatus, onEmail }: { order: Order; onStatus: (s:
             </p>
           </div>
         </button>
-        <p className="font-bold">{formatPrice(Number(o.subtotal))}</p>
+        <p className="font-bold">{formatPrice(orderTotal(o))}</p>
         <select
           value={o.status}
           onChange={(e) => onStatus(e.target.value as OrderStatus)}
@@ -361,9 +362,13 @@ function OrderRow({ order: o, onStatus, onEmail }: { order: Order; onStatus: (s:
                 </li>
               ))}
             </ul>
-            <div className="flex justify-between border-t border-clix-line pt-2 font-bold">
-              <span>Total (excl. delivery)</span>
-              <span>{formatPrice(Number(o.subtotal))}</span>
+            <div className="flex justify-between border-t border-clix-line pt-2">
+              <span className="text-clix-muted">Delivery to {o.city}</span>
+              <span>{formatPrice(Number(o.delivery_fee ?? 0))}</span>
+            </div>
+            <div className="flex justify-between pt-1 font-bold">
+              <span>Total{o.payment === 'CliQ' ? ' · CliQ' : ' · cash'}</span>
+              <span>{formatPrice(orderTotal(o))}</span>
             </div>
           </div>
         </div>
@@ -383,9 +388,9 @@ function Customers({ orders }: { orders: Order[] }) {
       const c = map.get(key)
       if (c) {
         c.orders++
-        c.spent += Number(o.subtotal)
+        c.spent += orderTotal(o)
       } else {
-        map.set(key, { name: o.customer_name, phone: o.phone, city: o.city, address: o.address, orders: 1, spent: Number(o.subtotal), last: o.created_at })
+        map.set(key, { name: o.customer_name, phone: o.phone, city: o.city, address: o.address, orders: 1, spent: orderTotal(o), last: o.created_at })
       }
     })
     return [...map.values()]

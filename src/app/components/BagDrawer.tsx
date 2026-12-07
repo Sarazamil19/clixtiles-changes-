@@ -1,8 +1,8 @@
 import { Lock, Minus, Plus, ShoppingBag, X } from 'lucide-react'
 import { ImageWithFallback } from './figma/ImageWithFallback'
 import { img } from '../data/images'
-import { formatPrice, savingOf } from '../data/products'
-import { whatsappLink } from '../data/config'
+import { formatPrice, products, savingOf } from '../data/products'
+import { DEFAULT_DELIVERY_FEE, DELIVERY_FEES, whatsappLink } from '../data/config'
 import { useStore } from '../store'
 import { WhatsAppIcon } from './WhatsAppIcon'
 
@@ -12,9 +12,12 @@ export function orderMessage(lines: { product: { name: string; price: number }; 
 }
 
 export function BagDrawer() {
-  const { bag, bagOpen, setBagOpen, setQty, removeFromBag, subtotal, bagCount, setCheckoutOpen, go } = useStore()
+  const { bag, bagOpen, setBagOpen, setQty, removeFromBag, subtotal, bagCount, setCheckoutOpen, go, addToBag } = useStore()
   if (!bagOpen) return null
   const saved = bag.reduce((n, l) => n + savingOf(l.product) * l.qty, 0)
+  // Sets that aren't in the bag yet
+  const addOns = products.filter((p) => !bag.some((l) => l.product.id === p.id))
+  const aqaba = DELIVERY_FEES.Aqaba
 
   return (
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Your bag">
@@ -39,7 +42,8 @@ export function BagDrawer() {
           </div>
         ) : (
           <>
-            <ul className="flex-1 overflow-y-auto px-5 md:px-8">
+            <div className="flex-1 overflow-y-auto">
+            <ul className="px-5 md:px-8">
               {bag.map(({ product, qty }) => (
                 <li key={product.id} className="flex gap-4 border-b border-clix-line py-4 md:py-5">
                   <div className={`h-24 w-[84px] shrink-0 overflow-hidden rounded-xl md:h-28 md:w-24 ${product.packshot ? 'bg-white' : ''}`}>
@@ -73,14 +77,41 @@ export function BagDrawer() {
               ))}
             </ul>
 
+            {addOns.length > 0 && (
+              <section className="px-5 pt-6 pb-6 md:px-8">
+                <h3 className="text-base font-bold md:text-lg">You might also like</h3>
+                <ul className="mt-3 space-y-2.5">
+                  {addOns.map((p) => (
+                    <li key={p.id} className="flex items-center gap-3 rounded-2xl bg-white p-2.5 pr-3">
+                      <button onClick={() => go({ page: 'product', id: p.id })} className={`h-16 w-16 shrink-0 overflow-hidden rounded-xl ${p.packshot ? 'bg-white' : 'bg-clix-base'}`} aria-label={`View ${p.name}`}>
+                        <ImageWithFallback src={img(p.image)} alt={p.name} className={`h-full w-full ${p.packshot ? 'object-contain p-1' : 'object-cover'}`} />
+                      </button>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-bold">{p.name}</p>
+                        <p className="text-sm">
+                          <span className={`font-bold ${savingOf(p) ? 'text-clix-red' : ''}`}>{formatPrice(p.price)}</span>
+                          {savingOf(p) > 0 && <span className="ml-1.5 text-xs text-clix-muted line-through">{formatPrice(p.compareAt!)}</span>}
+                        </p>
+                      </div>
+                      <button onClick={() => addToBag(p.id)} className="flex shrink-0 items-center gap-1 rounded-full border border-clix-purple px-3.5 py-2 text-sm font-bold text-clix-purple hover:bg-clix-purple hover:text-white">
+                        <Plus size={15} /> Add
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+            </div>
+
             <div className="space-y-2.5 rounded-t-3xl bg-white px-5 pt-5 pb-8 md:rounded-none md:px-8 md:pt-6">
-              <Row label="Subtotal" value={formatPrice(subtotal)} />
+              <Row label="Items" value={formatPrice(subtotal + saved)} />
               {saved > 0 && <Row label="You save" value={formatPrice(saved)} accent />}
-              <Row label="Delivery" value="Added at checkout" />
+              <Row label="Delivery" value={`${formatPrice(DEFAULT_DELIVERY_FEE)}${aqaba ? ` · Aqaba ${formatPrice(aqaba)}` : ''}`} />
               <div className="flex justify-between pt-1 text-lg font-bold md:text-[22px]">
-                <span>Total (excl. delivery)</span>
+                <span>Subtotal</span>
                 <span>{formatPrice(subtotal)}</span>
               </div>
+              <p className="text-xs text-clix-muted">Delivery is added at checkout once you choose your city.</p>
               <button
                 onClick={() => {
                   setBagOpen(false)

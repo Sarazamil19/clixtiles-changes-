@@ -51,12 +51,14 @@ Orders are saved in **Supabase**, a free online database. You create the account
 
      {{{items_html}}}
 
-     Total (excl. delivery): {{subtotal}}
+     Subtotal: {{subtotal}}
+     Delivery: {{delivery}}
+     Total: {{total}}
      Payment: {{payment}}
      {{cliq_note}}
 
      Delivering to: {{address}}
-     We'll contact you shortly with your delivery time and fee.
+     We'll contact you shortly with your delivery time.
 
      Track your order: {{order_link}}
 
@@ -67,7 +69,7 @@ Orders are saved in **Supabase**, a free online database. You create the account
 4. Create a **second template** for your new-order alerts (**Email Templates** → **Create New Template**):
    - **To Email:** `{{to_email}}`
    - **From Name:** `Clix-Tiles Website`
-   - **Subject:** `🛒 New order {{order_number}} — {{subtotal}}`
+   - **Subject:** `🛒 New order {{order_number}} — {{total}}`
    - **Content:**
      ```
      New order {{order_number}}
@@ -81,7 +83,9 @@ Orders are saved in **Supabase**, a free online database. You create the account
 
      {{{items_html}}}
 
-     Total (excl. delivery): {{subtotal}}
+     Subtotal: {{subtotal}}
+     Delivery: {{delivery}}
+     Total: {{total}}
      ```
    **Save**, and copy this **Template ID** too.
 5. **Account** → **General** → copy your **Public Key**.

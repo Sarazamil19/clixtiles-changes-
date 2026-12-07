@@ -1,5 +1,5 @@
 import { Hero } from '../components/sections/Hero'
-import { Bestsellers, Categories, Gallery, Intro, Reels, Safety, Story, WhatsNew } from '../components/sections/HomeSections'
+import { Bestsellers, BuiltToLast, Categories, Gallery, Intro, Reels, Safety, Story, WhatsNew } from '../components/sections/HomeSections'
 
 export function HomePage() {
   return (
@@ -8,6 +8,7 @@ export function HomePage() {
       <Intro />
       <Categories />
       <Bestsellers />
+      <BuiltToLast />
       <WhatsNew />
       <Reels />
       <Safety />

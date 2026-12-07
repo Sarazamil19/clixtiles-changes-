@@ -5,7 +5,10 @@
  * Database rules live in supabase/setup.sql.
  */
 import {
+  CLIQ_ALIAS,
+  CLIQ_NAME,
   customerEmailsReady,
+  deliveryFeeFor,
   EMAILJS_OWNER_TEMPLATE_ID,
   EMAILJS_PUBLIC_KEY,
   EMAILJS_SERVICE_ID,
@@ -52,10 +55,14 @@ export type Order = {
   items: OrderItem[]
   subtotal: number
   savings: number
+  /** Delivery fee for the customer's city (JD) */
+  delivery_fee: number
+  /** subtotal + delivery_fee — the amount the customer pays */
+  total: number
 }
 
 /** What a customer can see on their confirmation link (no phone or address). */
-export type PublicOrder = Pick<Order, 'order_number' | 'created_at' | 'status' | 'city' | 'payment' | 'items' | 'subtotal' | 'savings'> & {
+export type PublicOrder = Pick<Order, 'order_number' | 'created_at' | 'status' | 'city' | 'payment' | 'items' | 'subtotal' | 'savings' | 'delivery_fee' | 'total'> & {
   first_name: string
 }
 
@@ -116,6 +123,7 @@ export async function placeOrder(details: NewOrder, bag: { product: Product; qty
   }))
   const subtotal = items.reduce((n, i) => n + i.qty * i.price, 0)
   const savings = items.reduce((n, i) => n + (i.compareAt ? (i.compareAt - i.price) * i.qty : 0), 0)
+  const delivery_fee = deliveryFeeFor(details.city)
   const order = {
     id: newId(),
     order_number: newOrderNumber(),
@@ -126,6 +134,8 @@ export async function placeOrder(details: NewOrder, bag: { product: Product; qty
     items,
     subtotal,
     savings,
+    delivery_fee,
+    total: subtotal + delivery_fee,
   }
 
   const res = await fetch(rest('orders'), {
@@ -168,6 +178,14 @@ async function sendEmail(templateId: string, params: Record<string, string>) {
   if (!res.ok) throw new Error(await res.text())
 }
 
+/** Total the customer pays (older orders saved before delivery fees have no total) */
+export const orderTotal = (o: { subtotal: number; delivery_fee?: number | null; total?: number | null }) =>
+  Number(o.total ?? Number(o.subtotal) + Number(o.delivery_fee ?? 0))
+
+/** How to pay by CliQ — used in the confirmation email */
+export const cliqInstructions = (amount: number, orderNumber: string) =>
+  `Please send ${formatPrice(amount)} by CliQ to the alias ${CLIQ_ALIAS} (${CLIQ_NAME}), then send us a screenshot of the payment on WhatsApp with your order number ${orderNumber}.`
+
 const itemLines = (items: OrderItem[]) => items.map((i) => `${i.qty} × ${i.name} — ${formatPrice(i.qty * i.price)}`).join('\n')
 
 const escapeHtml = (t: string) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
@@ -190,6 +208,8 @@ async function emailOwner(o: Omit<Order, 'created_at'>) {
     items: itemLines(o.items),
     items_html: itemsHtml(o.items),
     subtotal: formatPrice(o.subtotal),
+    delivery: formatPrice(o.delivery_fee),
+    total: formatPrice(o.total),
   })
 }
 
@@ -286,8 +306,13 @@ export async function emailCustomerConfirmed(o: Order) {
     items: itemLines(o.items),
     items_html: itemsHtml(o.items),
     subtotal: formatPrice(Number(o.subtotal)),
+    delivery: formatPrice(Number(o.delivery_fee ?? 0)),
+    total: formatPrice(orderTotal(o)),
     payment: o.payment,
-    cliq_note: o.payment === 'CliQ' ? 'We will send you our CliQ alias to complete payment.' : 'Please have the amount ready in cash when your order arrives.',
+    cliq_note:
+      o.payment === 'CliQ'
+        ? cliqInstructions(orderTotal(o), o.order_number)
+        : `Please have ${formatPrice(orderTotal(o))} ready in cash when your order arrives.`,
     address: `${o.address}, ${o.city}`,
     order_link: orderLink(o.id),
   })

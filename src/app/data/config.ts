@@ -14,6 +14,20 @@ export const IMAGE_BASE =
 
 export const CURRENCY = 'JD'
 
+/* ---------------- Delivery ----------------
+ * Fee by city (JD). Any city not listed uses DEFAULT_DELIVERY_FEE.
+ */
+export const DEFAULT_DELIVERY_FEE = 3
+export const DELIVERY_FEES: Record<string, number> = {
+  Amman: 3,
+  Aqaba: 4,
+}
+export const deliveryFeeFor = (city: string) => DELIVERY_FEES[city] ?? DEFAULT_DELIVERY_FEE
+
+/* ---------------- CliQ ---------------- */
+export const CLIQ_ALIAS = 'saraalzami'
+export const CLIQ_NAME = 'Sara Alzamil' // the name customers see in their bank app
+
 export function whatsappLink(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
 }

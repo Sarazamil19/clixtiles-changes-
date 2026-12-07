@@ -1,4 +1,5 @@
-import { ArrowRight, Baby, CaseSensitive, Instagram, Leaf, Play, ShieldCheck } from 'lucide-react'
+import { useRef } from 'react'
+import { ArrowLeft, ArrowRight, Baby, CaseSensitive, Instagram, Leaf, Magnet, Palette, Play, ShieldCheck } from 'lucide-react'
 import { ImageWithFallback } from '../figma/ImageWithFallback'
 import { ProductCard } from '../ProductCard'
 import { SectionHead } from './SectionHead'
@@ -85,6 +86,66 @@ export function Bestsellers() {
         <div className="mt-4 grid grid-cols-2 gap-3 md:mt-6 md:gap-4">
           {minis.map((p) => (
             <ProductCard key={p.id} product={p} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------- Built to last: floating tile + feature slider ---------------- */
+
+const features = [
+  { icon: Magnet, color: 'bg-clix-purple', title: 'Strong magnets', text: 'Powerful magnets hold tall, big builds together.' },
+  { icon: ShieldCheck, color: 'bg-clix-green', title: 'Welded & riveted', text: 'Every magnet is sealed inside, so little hands stay safe.' },
+  { icon: Leaf, color: 'bg-clix-orange', title: 'Non-toxic & BPA-free', text: 'Food-grade plastic, tested to international toy standards.' },
+  { icon: Palette, color: 'bg-clix-red', title: 'Bright, clear colours', text: 'See-through tiles that glow when the light shines through.' },
+  { icon: CaseSensitive, color: 'bg-clix-purple', title: 'Letters & numbers', text: 'Build words and sums — learning while they play.' },
+  { icon: Baby, color: 'bg-clix-green', title: 'Ages 3+', text: 'Easy to click together, with room to grow for years.' },
+]
+
+export function BuiltToLast() {
+  const row = useRef<HTMLDivElement>(null)
+  const slide = (dir: 1 | -1) => row.current?.scrollBy({ left: dir * row.current.clientWidth * 0.8, behavior: 'smooth' })
+
+  return (
+    <section className="overflow-hidden bg-white py-14 md:py-24">
+      <div className={`${wrap} text-center`}>
+        <h2 className="text-[30px] leading-tight font-bold tracking-tight md:text-[52px]">Magnetic tiles, built to last</h2>
+        <p className="mx-auto mt-3 max-w-[620px] text-[15px] leading-relaxed text-clix-muted md:mt-4 md:text-lg">
+          Made for years of play — every Clix tile is crafted from safe, sturdy materials with its magnets sealed tight inside.
+        </p>
+
+        {/* The tile, turned on its corner, floating gently */}
+        <div className="mx-auto my-10 flex h-[260px] w-[260px] items-center justify-center md:my-16 md:h-[380px] md:w-[380px]">
+          <div className="animate-float">
+            <img
+              src={img('tileBigSquare')}
+              alt="A purple Clix-Tiles magnetic square tile"
+              className="h-[184px] w-[184px] rotate-45 drop-shadow-[0_24px_30px_rgba(149,128,186,0.35)] md:h-[270px] md:w-[270px]"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className={wrap}>
+        <div className="mb-4 hidden justify-end gap-2 md:flex">
+          <button onClick={() => slide(-1)} aria-label="Previous" className="flex h-11 w-11 items-center justify-center rounded-full border border-clix-line hover:bg-clix-base">
+            <ArrowLeft size={18} />
+          </button>
+          <button onClick={() => slide(1)} aria-label="Next" className="flex h-11 w-11 items-center justify-center rounded-full border border-clix-line hover:bg-clix-base">
+            <ArrowRight size={18} />
+          </button>
+        </div>
+        <div ref={row} className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-5 md:mx-0 md:gap-6 md:px-0">
+          {features.map(({ icon: Icon, color, title, text }) => (
+            <article key={title} className="w-[72%] shrink-0 snap-start rounded-3xl bg-clix-base p-6 sm:w-[44%] md:w-[calc((100%-48px)/3)] md:p-8">
+              <span className={`flex h-12 w-12 items-center justify-center rounded-2xl text-white md:h-14 md:w-14 ${color}`}>
+                <Icon size={24} strokeWidth={2.2} />
+              </span>
+              <h3 className="mt-5 text-xl font-bold md:text-2xl">{title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-clix-muted md:text-base">{text}</p>
+            </article>
           ))}
         </div>
       </div>
