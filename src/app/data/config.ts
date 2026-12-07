@@ -28,7 +28,7 @@ export const SUPABASE_ANON_KEY = '' // the long "anon public" key
 
 // Every new order is emailed here (via formsubmit.co — free, no account).
 // The first order sends you a one-time "activate" email; click it once.
-export const ORDER_EMAIL = '' // e.g. 'orders@clixtiles.com'
+export const ORDER_EMAIL = 'clixtiles.orders@gmail.com' // e.g. 'orders@clixtiles.com'
 
 export const ordersReady = () => Boolean(SUPABASE_URL && SUPABASE_ANON_KEY)
 
