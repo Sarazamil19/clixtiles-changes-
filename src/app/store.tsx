@@ -54,12 +54,21 @@ function routeFromHash(): Route | null {
   if (h === 'admin') return { page: 'admin' }
   const m = h.match(/^order\/([0-9a-f-]{36})$/i)
   if (m) return { page: 'order', id: m[1] }
+  // Shareable shop links (used by the ads): #shop, #shop/plates, #product/<id>
+  const s = h.match(/^shop(?:\/([a-z-]+))?$/i)
+  if (s) return SHOP_FILTERS.includes(s[1] as ShopFilter) ? { page: 'shop', filter: s[1] as ShopFilter } : { page: 'shop' }
+  const p = h.match(/^product\/([a-z0-9-]+)$/i)
+  if (p) return { page: 'product', id: p[1] }
   return null
 }
+
+const SHOP_FILTERS: ShopFilter[] = ['all', 'building', 'ball-run', 'car-track', 'mini', 'plates', 'new']
 
 function hashFor(r: Route) {
   if (r.page === 'admin') return '#admin'
   if (r.page === 'order') return `#order/${r.id}`
+  if (r.page === 'shop') return r.filter && r.filter !== 'all' ? `#shop/${r.filter}` : '#shop'
+  if (r.page === 'product') return `#product/${r.id}`
   return ''
 }
 

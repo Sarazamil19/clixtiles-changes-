@@ -234,3 +234,6 @@ The source repo `Sarazamil19/clix-tiles` was empty, so every file in this update
 - New category **Base plates** (shop tab, shop section, home "Our bestsellers" row, footer link, breadcrumb).
 - New products: **2 Pcs Magnetic Base Plates** (blue & green) and **2 Pcs Crystal Base Plates** — JD 15 (was JD 25), badge "New".
 - 15 new photos in `public/images/` (base-plates-*, crystal-plates-*, plates-benefits).
+
+## Update 12 — Shareable shop links
+- Links like `#shop`, `#shop/plates` and `#product/<id>` now open that page directly (used by the Meta ads), and the address bar updates as you browse the shop.
