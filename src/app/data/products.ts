@@ -1,6 +1,6 @@
 import type { ImageKey } from './images'
 
-export type ProductCategory = 'building' | 'mini'
+export type ProductCategory = 'building' | 'mini' | 'plates'
 export type ProductTag = 'ball-run' | 'car-track' | 'new'
 
 export type Product = {
@@ -138,6 +138,56 @@ export const products: Product[] = [
       { value: 'Fairy', label: 'theme' },
     ],
     inside: 'Pastel magnetic tiles, princess and unicorn figures in a reusable tin — 50 pieces in total.',
+  },
+  {
+    id: 'base-plates-2',
+    name: '2 Pcs Magnetic Base Plates',
+    price: 15,
+    compareAt: 25,
+    category: 'plates',
+    tags: ['new'],
+    badge: 'New',
+    meta: '2 plates · 30 × 30 cm · Blue & green · 3+ yrs',
+    image: 'basePlatesBox',
+    packshot: true,
+    gallery: [
+      'basePlatesBox', 'basePlatesInside', 'basePlatesCastle', 'basePlatesBallRun', 'basePlatesSize',
+      'basePlatesBuilds', 'basePlatesQuality', 'platesBenefits', 'basePlates2pcs',
+    ],
+    description:
+      'A big, steady base for every build. Two large magnetic plates — one blue, one green — each 30 × 30 cm. Tiles click on from any side, so towers stand taller and wobble less. Use them as the ground for a city, a farm or a racetrack, a roof for a castle, or the starting point for marble runs and ball mazes. More space invites bigger ideas and builds spatial thinking, patience and problem-solving. Made from BPA-free, food-grade ABS plastic with stronger magnets, riveted and ultrasonically welded for long-lasting play, with a star-diamond surface that resists scratches. Works with every Clix-Tiles set.',
+    facts: [
+      { value: '2', label: 'plates' },
+      { value: '30 cm', label: 'square' },
+      { value: '3+', label: 'years' },
+      { value: 'Free', label: 'idea booklet' },
+    ],
+    inside: '1 blue and 1 green magnetic base plate (each 30 × 30 cm), plus an inspiration booklet.',
+  },
+  {
+    id: 'crystal-base-plates-2',
+    name: '2 Pcs Crystal Base Plates',
+    price: 15,
+    compareAt: 25,
+    category: 'plates',
+    tags: ['new'],
+    badge: 'New',
+    meta: '2 clear plates · 30 × 30 cm · 3+ yrs',
+    image: 'crystalPlatesBox',
+    packshot: true,
+    gallery: [
+      'crystalPlatesBox', 'crystalPlatesInside', 'crystalPlatesTower', 'crystalPlatesLeaves',
+      'crystalPlatesSize', 'crystalPlatesDetails', 'platesBenefits',
+    ],
+    description:
+      'Two big see-through magnetic plates, each 30 × 30 cm, for building higher and steadier. Tiles click on from any side, giving towers, castles and marble runs a strong base that doesn’t wobble. Because they’re crystal clear, light shines straight through — hold one up to a window, slip leaves, flowers or coloured paper underneath, or set it on a light table and watch every build glow. A floor, a roof, a bridge or a window: it’s up to them. Made from BPA-free, food-grade ABS plastic with stronger magnets, riveted and ultrasonically welded for long-lasting play, with a star-diamond surface that resists scratches. Works with every Clix-Tiles set.',
+    facts: [
+      { value: '2', label: 'clear plates' },
+      { value: '30 cm', label: 'square' },
+      { value: '3+', label: 'years' },
+      { value: 'Free', label: 'idea booklet' },
+    ],
+    inside: '2 crystal-clear magnetic base plates (each 30 × 30 cm), plus an inspiration booklet.',
   },
 ]
 

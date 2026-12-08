@@ -98,7 +98,7 @@ export function ProductPage({ id }: { id: string }) {
         {/* Buy box */}
         <div className="px-5 pt-5 md:sticky md:top-28 md:self-start md:px-0 md:pt-0">
           <p className="text-xs text-clix-muted md:text-sm">
-            <button onClick={() => go({ page: 'shop' })}>Shop</button> / {product.category === 'mini' ? 'Mini sets' : 'Building sets'}
+            <button onClick={() => go({ page: 'shop' })}>Shop</button> / {product.category === 'mini' ? 'Mini sets' : product.category === 'plates' ? 'Base plates' : 'Building sets'}
           </p>
           <h1 className="mt-2 text-[30px] leading-tight font-bold md:mt-6 md:text-[46px]">{product.name}</h1>
           <div className="mt-2 md:mt-4">

@@ -11,7 +11,7 @@ export type Route =
   | { page: 'order'; id: string } // customer's confirmation page — link: #order/<id>
   | { page: 'admin' } // owner dashboard — link: #admin
 
-export type ShopFilter = 'all' | 'building' | 'ball-run' | 'car-track' | 'mini' | 'new'
+export type ShopFilter = 'all' | 'building' | 'ball-run' | 'car-track' | 'mini' | 'plates' | 'new'
 
 /* ---------------- Bag ---------------- */
 

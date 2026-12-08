@@ -68,6 +68,23 @@ const files = {
   reelCarTrack: 'reel-car-track.jpg',
   reelPalestineFlag: 'reel-palestine-flag.jpg',
   reelMagneticWall: 'reel-magnetic-wall.jpg',
+
+  // Base plates (blue & green) + crystal base plates
+  basePlatesBox: 'base-plates-box.jpg',
+  basePlatesInside: 'base-plates-inside.jpg',
+  basePlatesCastle: 'base-plates-castle.jpg',
+  basePlatesBallRun: 'base-plates-ball-run.jpg',
+  basePlatesSize: 'base-plates-size.jpg',
+  basePlatesBuilds: 'base-plates-builds.jpg',
+  basePlatesQuality: 'base-plates-quality.jpg',
+  basePlates2pcs: 'base-plates-2pcs.jpg',
+  platesBenefits: 'plates-benefits.jpg',
+  crystalPlatesBox: 'crystal-plates-box.jpg',
+  crystalPlatesInside: 'crystal-plates-inside.jpg',
+  crystalPlatesTower: 'crystal-plates-tower.jpg',
+  crystalPlatesLeaves: 'crystal-plates-leaves.jpg',
+  crystalPlatesSize: 'crystal-plates-size.jpg',
+  crystalPlatesDetails: 'crystal-plates-details.jpg',
 } as const
 
 export type ImageKey = keyof typeof files
@@ -83,6 +100,9 @@ const containKeys = new Set<ImageKey>([
   'miniFarmInside', 'miniFarmIdeas', 'miniFairyInside', 'miniFairyIdeas',
   'inside105', 'insideCarTrack', 'insideBallRun', 'tilesFeatures',
   'postClickIns', 'postHexagon', 'postBrightColors', 'postVibrant', 'postOneSet', 'postStrongerMagnets',
+  'basePlatesBox', 'basePlatesInside', 'basePlatesCastle', 'basePlatesBallRun', 'basePlatesSize',
+  'basePlatesBuilds', 'basePlatesQuality', 'basePlates2pcs', 'platesBenefits',
+  'crystalPlatesBox', 'crystalPlatesInside', 'crystalPlatesTower', 'crystalPlatesSize', 'crystalPlatesDetails',
 ])
 
 export const showWhole = (key: ImageKey) => containKeys.has(key)

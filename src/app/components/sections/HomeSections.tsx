@@ -71,6 +71,7 @@ export function Bestsellers() {
   const { go } = useStore()
   const sets = products.filter((p) => p.category === 'building')
   const minis = products.filter((p) => p.category === 'mini')
+  const plates = products.filter((p) => p.category === 'plates')
   return (
     <section className={`${wrap} pb-12 md:pb-28`}>
       <SectionHead title="Our bestsellers" action="Shop all" onAction={() => go({ page: 'shop' })} />
@@ -89,6 +90,18 @@ export function Bestsellers() {
           ))}
         </div>
       </div>
+
+      {plates.length > 0 && (
+        <div className="mt-8 md:mt-12">
+          <h3 className="text-xl font-bold md:text-[28px]">Base plates</h3>
+          <p className="mt-1 hidden text-base text-clix-muted md:block">Big 30 cm plates for taller, steadier builds — they click with every set.</p>
+          <div className="mt-4 grid grid-cols-2 gap-3 md:mt-6 md:gap-4">
+            {plates.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   )
 }

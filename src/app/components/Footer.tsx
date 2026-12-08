@@ -13,6 +13,7 @@ const columns: { title: string; links: { label: string; route?: Route }[] }[] = 
       { label: 'Ball run', route: { page: 'shop', filter: 'ball-run' } },
       { label: 'Car track', route: { page: 'shop', filter: 'car-track' } },
       { label: 'Mini sets', route: { page: 'shop', filter: 'mini' } },
+      { label: 'Base plates', route: { page: 'shop', filter: 'plates' } },
     ],
   },
   {

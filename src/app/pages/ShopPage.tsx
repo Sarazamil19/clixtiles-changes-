@@ -12,11 +12,12 @@ const tabs: { id: ShopFilter; label: string }[] = [
   { id: 'ball-run', label: 'Ball run' },
   { id: 'car-track', label: 'Car track' },
   { id: 'mini', label: 'Mini sets' },
+  { id: 'plates', label: 'Base plates' },
   { id: 'new', label: 'New' },
 ]
 
 const matches = (p: Product, f: ShopFilter) =>
-  f === 'all' || (f === 'building' && p.category === 'building') || (f === 'mini' && p.category === 'mini') || p.tags.includes(f as never)
+  f === 'all' || (f === 'building' && p.category === 'building') || (f === 'mini' && p.category === 'mini') || (f === 'plates' && p.category === 'plates') || p.tags.includes(f as never)
 
 const wrap = 'mx-auto max-w-[1440px] px-5 md:px-12'
 
@@ -26,6 +27,7 @@ export function ShopPage() {
   const list = products.filter((p) => matches(p, filter))
   const sets = list.filter((p) => p.category === 'building')
   const minis = list.filter((p) => p.category === 'mini')
+  const plates = list.filter((p) => p.category === 'plates')
 
   return (
     <>
@@ -97,6 +99,17 @@ export function ShopPage() {
                 <span className="hidden text-[15px] opacity-90 md:block">Every Clix set clicks with every other.</span>
               </span>
             </a>
+          </div>
+        </section>
+      )}
+
+      {plates.length > 0 && (
+        <section className={`${wrap} pt-8 md:pt-[72px]`}>
+          <Head title="Base plates" count={plates.length} />
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+            {plates.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
           </div>
         </section>
       )}

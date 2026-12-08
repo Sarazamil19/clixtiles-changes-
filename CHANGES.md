@@ -229,3 +229,8 @@ The source repo `Sarazamil19/clix-tiles` was empty, so every file in this update
 
 - `src/app/data/config.ts` → set `WHATSAPP_NUMBER` (currently a placeholder) and check `INSTAGRAM_URL`.
 - Checkout sends the order to WhatsApp (cash on delivery or CliQ); there is no card payment.
+
+## Update 11 — Base plates
+- New category **Base plates** (shop tab, shop section, home "Our bestsellers" row, footer link, breadcrumb).
+- New products: **2 Pcs Magnetic Base Plates** (blue & green) and **2 Pcs Crystal Base Plates** — JD 15 (was JD 25), badge "New".
+- 15 new photos in `public/images/` (base-plates-*, crystal-plates-*, plates-benefits).
