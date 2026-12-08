@@ -1,10 +1,11 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Loader2, X } from 'lucide-react'
 import { useStore } from '../store'
 import { formatPrice } from '../data/products'
 import { jordanCities } from '../data/content'
 import { deliveryFeeFor, ordersReady } from '../data/config'
 import { placeOrder } from '../data/orders'
+import { track } from '../data/pixel'
 
 type Payment = 'Cash on delivery' | 'CliQ'
 
@@ -19,6 +20,15 @@ export function CheckoutModal() {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [city, setCity] = useState('Amman')
+
+  // Meta Pixel: checkout opened
+  useEffect(() => {
+    if (checkoutOpen && bag.length) {
+      track('InitiateCheckout', { content_ids: bag.map((l) => l.product.id), num_items: bag.reduce((n, l) => n + l.qty, 0), value: subtotal, currency: 'JOD' })
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [checkoutOpen])
+
   if (!checkoutOpen) return null
   const delivery = deliveryFeeFor(city)
 
@@ -43,6 +53,14 @@ export function CheckoutModal() {
         { customer_name: text('name'), phone: text('phone'), customer_email: text('email') || null, city: text('city'), address: text('address'), notes: text('notes'), payment },
         bag,
       )
+      // Meta Pixel: a real order — this is what the ads learn from
+      track('Purchase', {
+        content_ids: bag.map((l) => l.product.id),
+        content_type: 'product',
+        num_items: bag.reduce((n, l) => n + l.qty, 0),
+        value: order.total,
+        currency: 'JOD',
+      })
       clearBag()
       setCheckoutOpen(false)
       go({ page: 'order', id: order.id })

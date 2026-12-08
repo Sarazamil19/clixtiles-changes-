@@ -56,3 +56,6 @@ export const EMAILJS_OWNER_TEMPLATE_ID = 'template_dgb0zn8' // your "new order" 
 export const EMAILJS_PUBLIC_KEY = 'QgQuCVe_rltVg1sd9' // Account → General → Public key
 
 export const customerEmailsReady = () => Boolean(EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY)
+
+/* ---------------- Meta Pixel (Facebook / Instagram ads tracking) ---------------- */
+export const META_PIXEL_ID = '846017883458980'

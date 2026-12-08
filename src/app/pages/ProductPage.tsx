@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Banknote, ChevronLeft, Heart, Minus, Plus, ShieldCheck, Truck } from 'lucide-react'
 import { ImageWithFallback } from '../components/figma/ImageWithFallback'
 import { ProductCard } from '../components/ProductCard'
@@ -7,6 +7,7 @@ import { formatPrice, getProduct, products } from '../data/products'
 import { img, showWhole, type ImageKey } from '../data/images'
 import { DEFAULT_DELIVERY_FEE, DELIVERY_FEES } from '../data/config'
 import { useStore } from '../store'
+import { track } from '../data/pixel'
 
 const wrap = 'mx-auto max-w-[1440px] px-5 md:px-12'
 const factColors = ['text-clix-purple', 'text-clix-green', 'text-clix-orange', 'text-clix-red']
@@ -17,6 +18,11 @@ export function ProductPage({ id }: { id: string }) {
   const [qty, setQty] = useState(1)
   const [slide, setSlide] = useState(0)
   const slider = useRef<HTMLDivElement>(null)
+
+  // Meta Pixel: someone looked at this product
+  useEffect(() => {
+    if (product) track('ViewContent', { content_ids: [product.id], content_name: product.name, content_type: 'product', value: product.price, currency: 'JOD' })
+  }, [product])
 
   if (!product) {
     return (

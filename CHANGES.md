@@ -2,6 +2,21 @@
 
 Files to copy into Figma Make. Every path matches the project exactly: create (or replace) the file at the same path and paste its contents.
 
+## Update 10 — Meta Pixel (ads tracking)
+
+The site now reports visits, product views, add-to-bag, checkout and orders to the Clix-Tiles Meta Pixel (846017883458980), so ads can be measured and optimised for real orders.
+
+### New file (create it)
+- `src/app/data/pixel.ts`
+
+### Changed files (replace the whole file)
+- `src/app/data/config.ts` — `META_PIXEL_ID`
+- `src/app/store.tsx` — loads the pixel; page views; add to bag
+- `src/app/pages/ProductPage.tsx` — product views
+- `src/app/components/CheckoutModal.tsx` — checkout started; order placed (Purchase, with the total in JOD)
+
+---
+
 ## Update 9 — quick add, Buy now, built-to-last section, bag suggestions, CliQ, delivery fees
 
 **Before copying files: run `supabase/update-delivery-fees.sql` once in Supabase (SQL Editor), and update the two EmailJS templates (see SETUP-ORDERS.md).**

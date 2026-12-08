@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { getProduct, type Product } from './data/products'
+import { initPixel, track } from './data/pixel'
 
 /* ---------------- Navigation ---------------- */
 
@@ -76,6 +77,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
   }, [lines])
 
+  // Meta Pixel: load once
+  useEffect(() => {
+    initPixel()
+  }, [])
+
   // Typing #admin or opening an order link while the site is open
   useEffect(() => {
     const onHash = () => {
@@ -88,6 +94,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const go = useCallback((r: Route) => {
     setRoute(r)
+    if (r.page !== 'admin') track('PageView')
     setBagOpen(false)
     try {
       const url = window.location.pathname + window.location.search + hashFor(r)
@@ -103,6 +110,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const addToBag = useCallback((id: string, qty = 1) => {
+    const p = getProduct(id)
+    if (p) track('AddToCart', { content_ids: [id], content_name: p.name, content_type: 'product', value: p.price * qty, currency: 'JOD' })
     setLines((prev) => {
       const found = prev.find((l) => l.id === id)
       if (found) return prev.map((l) => (l.id === id ? { ...l, qty: l.qty + qty } : l))
@@ -112,6 +121,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const buyNow = useCallback((id: string, qty = 1) => {
+    const p = getProduct(id)
+    if (p) track('AddToCart', { content_ids: [id], content_name: p.name, content_type: 'product', value: p.price * qty, currency: 'JOD' })
     setLines((prev) => {
       const found = prev.find((l) => l.id === id)
       if (found) return prev.map((l) => (l.id === id ? { ...l, qty: Math.max(l.qty, qty) } : l))
