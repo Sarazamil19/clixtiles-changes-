@@ -13,9 +13,9 @@ import { useStore, type Route } from '../../store'
 type Tone = { panel: string; text: string; muted: string; dot: string; button: string }
 
 const tones: Record<'purple' | 'orange' | 'green' | 'red', Tone> = {
-  purple: { panel: 'bg-clix-purple', text: 'text-white', muted: 'text-white/85', dot: 'bg-clix-orange', button: 'bg-white text-clix-ink hover:bg-clix-base' },
-  orange: { panel: 'bg-clix-orange', text: 'text-clix-ink', muted: 'text-clix-ink/80', dot: 'bg-clix-purple', button: 'bg-clix-ink text-white hover:bg-black' },
-  green: { panel: 'bg-clix-green', text: 'text-clix-ink', muted: 'text-clix-ink/80', dot: 'bg-white', button: 'bg-clix-ink text-white hover:bg-black' },
+  purple: { panel: 'bg-clix-purple', text: 'text-white', muted: 'text-white/85', dot: 'bg-clix-orange', button: 'bg-white text-clix-purple hover:bg-clix-base' },
+  orange: { panel: 'bg-clix-orange', text: 'text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.18)]', muted: 'text-white', dot: 'bg-clix-purple', button: 'bg-white text-clix-orange hover:bg-clix-base [text-shadow:none]' },
+  green: { panel: 'bg-clix-green', text: 'text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.18)]', muted: 'text-white', dot: 'bg-clix-purple', button: 'bg-white text-clix-purple hover:bg-clix-base [text-shadow:none]' },
   red: { panel: 'bg-clix-red', text: 'text-white', muted: 'text-white/85', dot: 'bg-clix-orange', button: 'bg-white text-clix-red hover:bg-clix-base' },
 }
 
@@ -46,7 +46,7 @@ const slides: Slide[] = [
     to: { page: 'product', id: 'gift-bundle-105-plates' },
     photo: 'castlePlayroom',
     photoPosition: '50% 60%',
-    badge: { bg: 'bg-clix-orange text-clix-ink', small: 'Gift bundle', big: 'JD 59', strike: 'JD 64' },
+    badge: { bg: 'bg-white text-clix-purple', small: 'Gift bundle', big: 'JD 59', strike: 'JD 64' },
     inset: 'bundlePackshot',
   },
   {
@@ -167,7 +167,7 @@ export function PromoSlider() {
                     >
                       {s.badge.small && <span className="text-[11px] font-extrabold tracking-[0.18em] uppercase md:text-base">{s.badge.small}</span>}
                       <span className="text-[30px] leading-none font-extrabold md:text-[64px] lg:text-[76px]">{s.badge.big}</span>
-                      {s.badge.strike && <span className="mt-1 text-sm font-bold line-through opacity-70 md:mt-2 md:text-2xl">{s.badge.strike}</span>}
+                      {s.badge.strike && <span className="mt-1 text-sm font-bold line-through opacity-75 md:mt-2 md:text-2xl">{s.badge.strike}</span>}
                       {s.badge.under && <span className="mt-1 px-2 text-[10px] leading-tight font-bold md:mt-2 md:text-[17px]">{s.badge.under}</span>}
                     </div>
                   )}
@@ -184,7 +184,7 @@ export function PromoSlider() {
 
         {/* Arrows (computer) + dots, under the photo */}
         <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-3 md:bottom-6 md:left-[69%]">
-          <button onClick={() => show(active - 1)} aria-label="Previous offer" className="hidden h-10 w-10 items-center justify-center rounded-full bg-white/90 text-clix-ink shadow md:flex">
+          <button onClick={() => show(active - 1)} aria-label="Previous offer" className="hidden h-10 w-10 items-center justify-center rounded-full bg-white/90 text-clix-purple shadow md:flex">
             <ArrowLeft size={18} />
           </button>
           <div className="flex items-center gap-2 md:rounded-full md:bg-white/80 md:px-3 md:py-2.5">
@@ -194,11 +194,11 @@ export function PromoSlider() {
                 onClick={() => show(i)}
                 aria-label={`Show offer ${i + 1}`}
                 aria-current={i === active}
-                className={`h-2.5 rounded-full transition-all ${i === active ? 'w-9 bg-clix-ink' : 'w-2.5 bg-clix-ink/30'}`}
+                className={`h-2.5 rounded-full transition-all ${i === active ? 'w-9 bg-clix-purple' : 'w-2.5 bg-clix-purple/35'}`}
               />
             ))}
           </div>
-          <button onClick={() => show(active + 1)} aria-label="Next offer" className="hidden h-10 w-10 items-center justify-center rounded-full bg-white/90 text-clix-ink shadow md:flex">
+          <button onClick={() => show(active + 1)} aria-label="Next offer" className="hidden h-10 w-10 items-center justify-center rounded-full bg-white/90 text-clix-purple shadow md:flex">
             <ArrowRight size={18} />
           </button>
         </div>
