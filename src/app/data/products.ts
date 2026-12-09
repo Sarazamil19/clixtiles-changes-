@@ -36,7 +36,7 @@ export const products: Product[] = [
     image: 'bundlePackshot',
     packshot: true,
     gallery: [
-      'bundlePackshot', 'bundleBannerMobile', 'box105', 'inside105', 'basePlatesBox',
+      'bundlePackshot', 'bundlePedestal', 'box105', 'inside105', 'basePlatesBox',
       'basePlatesCastle', 'basePlatesBallRun', 'postVibrant', 'postClickIns',
     ],
     description:

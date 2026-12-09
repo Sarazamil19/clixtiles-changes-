@@ -20,28 +20,6 @@ const trust = [
   { icon: Baby, color: 'bg-clix-red', text: 'Ages 3+' },
 ]
 
-/* ---------------- Gift bundle banner (limited offer) ---------------- */
-
-export const GIFT_BUNDLE_ID = 'gift-bundle-105-plates'
-
-export function GiftBundleBanner() {
-  const { go } = useStore()
-  return (
-    <section className={`${wrap} pt-6 pb-10 md:pt-10 md:pb-16`}>
-      <button
-        onClick={() => go({ page: 'product', id: GIFT_BUNDLE_ID })}
-        className="block w-full overflow-hidden rounded-2xl text-left shadow-sm transition hover:shadow-md md:rounded-3xl"
-        aria-label="Gift bundle: 105 Infinity Set plus Base Plates for JD 59 instead of JD 64 — shop the bundle"
-      >
-        <picture>
-          <source media="(min-width: 768px)" srcSet={img('bundleBannerDesktop')} />
-          <img src={img('bundleBannerMobile')} alt="Gift bundle: 105 Infinity Set + Base Plates — JD 59 instead of JD 64, free delivery included" className="block h-auto w-full" />
-        </picture>
-      </button>
-    </section>
-  )
-}
-
 export function Intro() {
   return (
     <section className={`${wrap} py-12 text-center md:py-28`}>

@@ -91,6 +91,8 @@ const files = {
   bundlePackshot: 'bundle-packshot.jpg',
   bundleBannerDesktop: 'bundle-banner-desktop.jpg',
   bundleBannerMobile: 'bundle-banner-mobile.jpg',
+  bundlePedestal: 'bundle-pedestal.jpg',
+  basePlatesCastleClean: 'base-plates-castle-clean.jpg',
 } as const
 
 export type ImageKey = keyof typeof files

@@ -258,3 +258,9 @@ The source repo `Sarazamil19/clix-tiles` was empty, so every file in this update
 ## Update 17 — Offers slider (Connetix-style, Clix colours)
 - New `src/app/components/sections/PromoSlider.tsx`: 4 slides under the hero — gift bundle (purple), free delivery over JD 40 (orange), new base plates (green), gift guide (red). Coloured text panel + photo with a round offer badge; swipe, arrows, dots, auto-advance every 6 s.
 - `HomePage.tsx` shows the slider instead of the single bundle banner.
+
+## Update 18 — Final offers slider design
+- Slide 1 Gift bundle (white panel, pedestal photo, 59 JD circle), 2 Free delivery (white panel, boy + car track photo, grey FREE circle), 3 Base plates (purple panel, full castle photo without text), 4 Mini sets (red panel, two tins in backpacks, 19 JD circle).
+- Price circles: main line in the exact centre, small lines close above and below. On computers next to the button (bundle: top-right of the photo); on phones where the photo meets the panel.
+- Prices on the slides are written "59 JD" (number first).
+- New images: bundle-pedestal.jpg, base-plates-castle-clean.jpg, boy-car-track-wall.jpg. The old single bundle banner section was removed.
