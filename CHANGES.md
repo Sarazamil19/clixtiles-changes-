@@ -254,3 +254,7 @@ The source repo `Sarazamil19/clix-tiles` was empty, so every file in this update
 - New product **Gift Bundle: 105 Infinity Set + Base Plates** — JD 59 (was JD 64), badge "Gift bundle", shown first in the shop.
 - New home-page banner right under the main picture (desktop and mobile versions) that opens the bundle.
 - New images: bundle-banner-desktop.jpg, bundle-banner-mobile.jpg, bundle-packshot.jpg.
+
+## Update 17 — Offers slider (Connetix-style, Clix colours)
+- New `src/app/components/sections/PromoSlider.tsx`: 4 slides under the hero — gift bundle (purple), free delivery over JD 40 (orange), new base plates (green), gift guide (red). Coloured text panel + photo with a round offer badge; swipe, arrows, dots, auto-advance every 6 s.
+- `HomePage.tsx` shows the slider instead of the single bundle banner.
