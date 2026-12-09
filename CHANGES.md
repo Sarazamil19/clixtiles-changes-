@@ -249,3 +249,8 @@ The source repo `Sarazamil19/clix-tiles` was empty, so every file in this update
 ## Update 15 — Free delivery over JD 40 (limited offer)
 - `FREE_DELIVERY_FROM = 40` in config.ts (set to 0 to end the offer). Orders with items worth JD 40 or more get JD 0 delivery.
 - Top bar, bag (progress bar "Add JD X more for free delivery"), checkout, product page, order page, admin and emails show "Free".
+
+## Update 16 — Gift bundle
+- New product **Gift Bundle: 105 Infinity Set + Base Plates** — JD 59 (was JD 64), badge "Gift bundle", shown first in the shop.
+- New home-page banner right under the main picture (desktop and mobile versions) that opens the bundle.
+- New images: bundle-banner-desktop.jpg, bundle-banner-mobile.jpg, bundle-packshot.jpg.

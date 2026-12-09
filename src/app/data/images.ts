@@ -85,6 +85,11 @@ const files = {
   crystalPlatesLeaves: 'crystal-plates-leaves.jpg',
   crystalPlatesSize: 'crystal-plates-size.jpg',
   crystalPlatesDetails: 'crystal-plates-details.jpg',
+
+  // Gift bundle
+  bundlePackshot: 'bundle-packshot.jpg',
+  bundleBannerDesktop: 'bundle-banner-desktop.jpg',
+  bundleBannerMobile: 'bundle-banner-mobile.jpg',
 } as const
 
 export type ImageKey = keyof typeof files
@@ -103,6 +108,7 @@ const containKeys = new Set<ImageKey>([
   'basePlatesBox', 'basePlatesInside', 'basePlatesCastle', 'basePlatesBallRun', 'basePlatesSize',
   'basePlatesBuilds', 'basePlatesQuality', 'basePlates2pcs', 'platesBenefits',
   'crystalPlatesBox', 'crystalPlatesInside', 'crystalPlatesTower', 'crystalPlatesSize', 'crystalPlatesDetails',
+  'bundlePackshot', 'bundleBannerMobile',
 ])
 
 export const showWhole = (key: ImageKey) => containKeys.has(key)

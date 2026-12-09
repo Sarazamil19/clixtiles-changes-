@@ -25,6 +25,32 @@ export type Product = {
 
 export const products: Product[] = [
   {
+    id: 'gift-bundle-105-plates',
+    name: 'Gift Bundle: 105 Infinity Set + Base Plates',
+    price: 59,
+    compareAt: 64,
+    category: 'building',
+    tags: ['new'],
+    badge: 'Gift bundle',
+    meta: '105 tiles + 2 base plates · 3+ yrs',
+    image: 'bundlePackshot',
+    packshot: true,
+    gallery: [
+      'bundlePackshot', 'bundleBannerMobile', 'box105', 'inside105', 'basePlatesBox',
+      'basePlatesCastle', 'basePlatesBallRun', 'postVibrant', 'postClickIns',
+    ],
+    description:
+      'The ready-made gift for little builders. Our bestselling 105 Infinity Set — with letters and numbers — plus two big 30 × 30 cm magnetic base plates (blue & green) for taller, steadier builds. Everything they need to build castles, cities and rockets from day one. Save JD 5 compared with buying them separately.',
+    facts: [
+      { value: '107', label: 'pieces' },
+      { value: 'A–Z', label: '& 0–9' },
+      { value: '3+', label: 'years' },
+      { value: 'Save', label: 'JD 5' },
+    ],
+    inside:
+      'The full 105 Infinity Set (32 squares, 10 tall triangles, 10 triangles, 10 right triangles, 10 square frames, 6 rectangles, 4 large squares, 4 window squares, 4 hexagons, 3 L-shapes and 12 letter & number Click-ins) plus 1 blue and 1 green magnetic base plate (each 30 × 30 cm), idea booklets and a sticker sheet.',
+  },
+  {
     id: 'infinity-105',
     name: '105 Infinity Set',
     price: 49,
