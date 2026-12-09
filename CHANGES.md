@@ -241,3 +241,7 @@ The source repo `Sarazamil19/clix-tiles` was empty, so every file in this update
 ## Update 13 — Shop page tidy-up
 - Removed the "Mix & match your own collection" banner from the Shop page.
 - Delivery / payment / certified-safe box moved below all the products.
+
+## Update 14 — Floating WhatsApp button
+- Small green chat button (bottom-right) on home, shop and product pages for questions. On a product page the message names the product. Hidden on the order page, the bag and checkout.
+- New file: `src/app/components/WhatsAppButton.tsx`; `App.tsx` renders it.

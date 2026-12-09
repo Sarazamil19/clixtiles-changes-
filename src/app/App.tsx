@@ -3,6 +3,7 @@ import { AnnouncementBar, Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { BagDrawer } from './components/BagDrawer'
 import { CheckoutModal } from './components/CheckoutModal'
+import { WhatsAppButton } from './components/WhatsAppButton'
 import { HomePage } from './pages/HomePage'
 import { ShopPage } from './pages/ShopPage'
 import { ProductPage } from './pages/ProductPage'
@@ -28,6 +29,7 @@ function Screens() {
       <Footer />
       <BagDrawer />
       <CheckoutModal />
+      <WhatsAppButton />
     </div>
   )
 }
