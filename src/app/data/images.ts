@@ -62,6 +62,7 @@ const files = {
   carTrackBoyBridge: 'car-track-boy-bridge.jpg',
   carTrackShelf: 'car-track-shelf.jpg',
   carTrackGirl: 'car-track-girl.jpg',
+  boyCarTrackWall: 'boy-car-track-wall.jpg',
 
   // Instagram reel covers
   reelBallMaze: 'reel-ball-maze.jpg',

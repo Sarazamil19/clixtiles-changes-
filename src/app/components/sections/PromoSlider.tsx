@@ -12,14 +12,23 @@ import { useStore, type Route } from '../../store'
 
 type Tone = { panel: string; text: string; muted: string; dot: string; button: string }
 
-const tones: Record<'purple' | 'orange' | 'green' | 'red', Tone> = {
+const tones: Record<'purple' | 'orange' | 'green' | 'red' | 'grey', Tone> = {
+  grey: { panel: 'bg-[#4a4745]', text: 'text-white', muted: 'text-white/90', dot: 'bg-clix-purple', button: 'bg-clix-orange text-white hover:brightness-95' },
   purple: { panel: 'bg-clix-purple', text: 'text-white', muted: 'text-white/85', dot: 'bg-clix-orange', button: 'bg-white text-clix-purple hover:bg-clix-base' },
   orange: { panel: 'bg-clix-orange', text: 'text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.18)]', muted: 'text-white', dot: 'bg-clix-purple', button: 'bg-white text-clix-orange hover:bg-clix-base [text-shadow:none]' },
   green: { panel: 'bg-clix-green', text: 'text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.18)]', muted: 'text-white', dot: 'bg-clix-purple', button: 'bg-white text-clix-purple hover:bg-clix-base [text-shadow:none]' },
   red: { panel: 'bg-clix-red', text: 'text-white', muted: 'text-white/85', dot: 'bg-clix-orange', button: 'bg-white text-clix-red hover:bg-clix-base' },
 }
 
-type Badge = { bg: string; small?: string; big: string; under?: string; strike?: string }
+type Badge = {
+  bg: string
+  small?: string
+  big: string
+  under?: string
+  strike?: string
+  /** Smaller circle placed in a chosen empty spot of the photo (position + width classes) */
+  spot?: string
+}
 
 type Slide = {
   tone: keyof typeof tones
@@ -50,16 +59,17 @@ const slides: Slide[] = [
     inset: 'bundlePackshot',
   },
   {
-    tone: 'orange',
+    tone: 'grey',
     eyebrow: 'Limited-time offer',
     title: 'Free delivery on orders over JD 40',
     text: 'Fill your bag with JD 40 or more and we deliver for free — anywhere in Jordan, Aqaba included.',
     fine: 'Cash on delivery or CliQ',
     cta: 'Shop now',
     to: { page: 'shop' },
-    photo: 'kidsCarTrack',
-    photoPosition: '50% 55%',
-    badge: { bg: 'bg-white text-clix-purple', big: 'FREE', under: 'delivery on orders over JD 40' },
+    photo: 'boyCarTrackWall',
+    photoPosition: '50% 42%',
+    // sits on the empty wall between the boy and the box
+    badge: { bg: 'bg-white text-clix-purple', big: 'FREE', under: 'delivery over JD\u00a040', spot: 'top-[6%] left-[29%] w-[24%] md:top-[5%] md:w-[23%]' },
   },
   {
     tone: 'green',
@@ -161,7 +171,7 @@ export function PromoSlider() {
                     className="absolute inset-0 h-full w-full object-cover"
                     style={{ objectPosition: s.photoPosition ?? 'center' }}
                   />
-                  {s.badge && (
+                  {s.badge && !s.badge.spot && (
                     <div
                       className={`${s.badge.bg} absolute top-1/2 left-[6%] flex aspect-square w-[42%] max-w-[300px] -translate-y-1/2 flex-col items-center justify-center rounded-full p-3 text-center shadow-xl md:left-[8%] md:w-[38%] md:max-w-[340px]`}
                     >
@@ -169,6 +179,12 @@ export function PromoSlider() {
                       <span className="text-[30px] leading-none font-extrabold md:text-[64px] lg:text-[76px]">{s.badge.big}</span>
                       {s.badge.strike && <span className="mt-1 text-sm font-bold line-through opacity-75 md:mt-2 md:text-2xl">{s.badge.strike}</span>}
                       {s.badge.under && <span className="mt-1 px-2 text-[10px] leading-tight font-bold md:mt-2 md:text-[17px]">{s.badge.under}</span>}
+                    </div>
+                  )}
+                  {s.badge?.spot && (
+                    <div className={`${s.badge.bg} ${s.badge.spot} absolute flex aspect-square max-w-[220px] flex-col items-center justify-center rounded-full p-1.5 text-center shadow-xl md:p-3`}>
+                      <span className="text-[20px] leading-none font-extrabold md:text-[44px] lg:text-[52px]">{s.badge.big}</span>
+                      {s.badge.under && <span className="mt-0.5 px-1 text-[8px] leading-tight font-bold md:mt-1.5 md:text-[13px]">{s.badge.under}</span>}
                     </div>
                   )}
                   {s.inset && (
