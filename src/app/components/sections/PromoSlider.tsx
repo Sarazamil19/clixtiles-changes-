@@ -59,7 +59,7 @@ const slides: Slide[] = [
     to: { page: 'shop' },
     photo: 'kidsCarTrack',
     photoPosition: '50% 55%',
-    badge: { bg: 'bg-white text-clix-purple', small: 'Free', big: 'Delivery', under: 'on orders over JD 40' },
+    badge: { bg: 'bg-white text-clix-purple', big: 'FREE', under: 'delivery on orders over JD 40' },
   },
   {
     tone: 'green',
@@ -143,7 +143,7 @@ export function PromoSlider() {
                     <span className={`h-3 w-3 rotate-45 rounded-[2px] ${t.dot}`} />
                     {s.eyebrow}
                   </p>
-                  <h2 className="mt-4 text-[28px] leading-[1.1] font-extrabold md:mt-6 md:text-[44px] lg:text-[52px]">{s.title}</h2>
+                  <h2 className="mt-4 text-[28px] leading-[1.1] font-extrabold md:mt-6 md:text-[42px] lg:text-[48px]">{s.title}</h2>
                   <p className={`mt-3 text-[15px] leading-relaxed md:mt-5 md:text-lg ${t.muted}`}>{s.text}</p>
                   {s.fine && <p className={`mt-2 text-xs font-semibold md:text-[13px] ${t.muted}`}>{s.fine}</p>}
                   <div className="mt-6 md:mt-8">
@@ -182,25 +182,25 @@ export function PromoSlider() {
           })}
         </div>
 
-        {/* Arrows (computer) */}
-        <button onClick={() => show(active - 1)} aria-label="Previous offer" className="absolute top-1/2 left-3 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-clix-ink shadow md:flex">
-          <ArrowLeft size={20} />
-        </button>
-        <button onClick={() => show(active + 1)} aria-label="Next offer" className="absolute top-1/2 right-3 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-clix-ink shadow md:flex">
-          <ArrowRight size={20} />
-        </button>
-
-        {/* Dots */}
-        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 md:left-[69%] md:bottom-6">
-          {slides.map((s, i) => (
-            <button
-              key={s.title}
-              onClick={() => show(i)}
-              aria-label={`Show offer ${i + 1}`}
-              aria-current={i === active}
-              className={`h-2.5 rounded-full transition-all ${i === active ? 'w-9 bg-clix-ink' : 'w-2.5 bg-clix-ink/30'}`}
-            />
-          ))}
+        {/* Arrows (computer) + dots, under the photo */}
+        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-3 md:bottom-6 md:left-[69%]">
+          <button onClick={() => show(active - 1)} aria-label="Previous offer" className="hidden h-10 w-10 items-center justify-center rounded-full bg-white/90 text-clix-ink shadow md:flex">
+            <ArrowLeft size={18} />
+          </button>
+          <div className="flex items-center gap-2 md:rounded-full md:bg-white/80 md:px-3 md:py-2.5">
+            {slides.map((s, i) => (
+              <button
+                key={s.title}
+                onClick={() => show(i)}
+                aria-label={`Show offer ${i + 1}`}
+                aria-current={i === active}
+                className={`h-2.5 rounded-full transition-all ${i === active ? 'w-9 bg-clix-ink' : 'w-2.5 bg-clix-ink/30'}`}
+              />
+            ))}
+          </div>
+          <button onClick={() => show(active + 1)} aria-label="Next offer" className="hidden h-10 w-10 items-center justify-center rounded-full bg-white/90 text-clix-ink shadow md:flex">
+            <ArrowRight size={18} />
+          </button>
         </div>
       </div>
     </section>
