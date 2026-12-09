@@ -1,9 +1,7 @@
-import { ArrowRight, Instagram } from 'lucide-react'
+import { ArrowRight, Banknote, ShieldCheck, Truck } from 'lucide-react'
 import { ProductCard } from '../components/ProductCard'
-import { ImageWithFallback } from '../components/figma/ImageWithFallback'
 import { products, type Product } from '../data/products'
-import { img } from '../data/images'
-import { INSTAGRAM_URL, whatsappLink } from '../data/config'
+import { whatsappLink } from '../data/config'
 import { useStore, type ShopFilter } from '../store'
 
 const tabs: { id: ShopFilter; label: string }[] = [
@@ -81,17 +79,26 @@ export function ShopPage() {
       )}
 
       <section className={`${wrap} pt-8 md:pt-[72px]`}>
-        <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" className="relative block aspect-[35/24] overflow-hidden rounded-2xl md:aspect-[3/1]">
-          <ImageWithFallback src={img('fairyCastle')} alt="Mix and match your own collection" className="absolute inset-0 h-full w-full object-cover" />
-          <span className="absolute inset-0 bg-[#3d3631]/35" />
-          <span className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center text-white">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white md:h-16 md:w-16">
-              <Instagram size={22} className="text-clix-purple" />
-            </span>
-            <span className="text-lg leading-tight font-bold md:text-[36px]">Mix & match your own collection</span>
-            <span className="hidden text-[15px] opacity-90 md:block">Every Clix set clicks with every other.</span>
-          </span>
-        </a>
+        <ul className="flex flex-col gap-4 rounded-2xl bg-white p-5 md:flex-row md:p-8">
+          {[
+            [Truck, 'Fast delivery across Jordan', '1–3 days to your door', 'bg-clix-green'],
+            [Banknote, 'Cash on delivery or CliQ', 'Pay on arrival or by CliQ transfer', 'bg-clix-orange'],
+            [ShieldCheck, 'Certified safe', 'ASTM, EN71 & AS/NZS tested', 'bg-clix-purple'],
+          ].map(([Icon, a, b, bg]) => {
+            const I = Icon as typeof Truck
+            return (
+              <li key={a as string} className="flex flex-1 items-center gap-3.5">
+                <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white md:h-12 md:w-12 ${bg}`}>
+                  <I size={20} />
+                </span>
+                <span>
+                  <span className="block text-sm font-bold md:text-base">{a as string}</span>
+                  <span className="block text-xs text-clix-muted md:text-sm">{b as string}</span>
+                </span>
+              </li>
+            )
+          })}
+        </ul>
       </section>
 
       <section className={`${wrap} grid gap-3 pt-8 pb-12 md:grid-cols-2 md:gap-4 md:pt-[72px] md:pb-28`}>
