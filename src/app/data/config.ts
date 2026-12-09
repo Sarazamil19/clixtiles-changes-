@@ -22,7 +22,11 @@ export const DELIVERY_FEES: Record<string, number> = {
   Amman: 3,
   Aqaba: 4,
 }
-export const deliveryFeeFor = (city: string) => DELIVERY_FEES[city] ?? DEFAULT_DELIVERY_FEE
+/** Limited offer: free delivery when the items total reaches this (JD). Set to 0 to turn the offer off. */
+export const FREE_DELIVERY_FROM = 40
+export const freeDeliveryApplies = (subtotal: number) => FREE_DELIVERY_FROM > 0 && subtotal >= FREE_DELIVERY_FROM
+export const deliveryFeeFor = (city: string, subtotal = 0) =>
+  freeDeliveryApplies(subtotal) ? 0 : DELIVERY_FEES[city] ?? DEFAULT_DELIVERY_FEE
 
 /* ---------------- CliQ ---------------- */
 export const CLIQ_ALIAS = 'saraalzami'

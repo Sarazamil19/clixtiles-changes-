@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Check, CheckCircle2, Copy, Loader2 } from 'lucide-react'
 import { useStore } from '../store'
-import { formatPrice } from '../data/products'
+import { formatDelivery, formatPrice } from '../data/products'
 import { getPublicOrder, orderTotal, STATUSES, statusLabel, type PublicOrder } from '../data/orders'
 import { CLIQ_ALIAS, CLIQ_NAME, whatsappLink } from '../data/config'
 import { WhatsAppIcon } from '../components/WhatsAppIcon'
@@ -162,7 +162,7 @@ export function OrderPage({ id }: { id: string }) {
         )}
         <div className="flex justify-between pt-3 text-sm">
           <span className="text-clix-muted">Delivery to {order.city}</span>
-          <span className="font-semibold">{formatPrice(Number(order.delivery_fee ?? 0))}</span>
+          <span className="font-semibold">{formatDelivery(Number(order.delivery_fee ?? 0))}</span>
         </div>
         <div className="flex justify-between pt-2 text-lg font-bold">
           <span>Total</span>

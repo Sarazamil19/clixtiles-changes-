@@ -3,7 +3,7 @@ import { ChevronDown, Loader2, LogOut, Mail, MailCheck, Phone, RefreshCw, Search
 import { Logo } from '../components/Logo'
 import { useStore } from '../store'
 import { WhatsAppIcon } from '../components/WhatsAppIcon'
-import { formatPrice } from '../data/products'
+import { formatDelivery, formatPrice } from '../data/products'
 import { customerEmailsReady, ordersReady } from '../data/config'
 import {
   currentSession,
@@ -364,7 +364,7 @@ function OrderRow({ order: o, onStatus, onEmail }: { order: Order; onStatus: (s:
             </ul>
             <div className="flex justify-between border-t border-clix-line pt-2">
               <span className="text-clix-muted">Delivery to {o.city}</span>
-              <span>{formatPrice(Number(o.delivery_fee ?? 0))}</span>
+              <span>{formatDelivery(Number(o.delivery_fee ?? 0))}</span>
             </div>
             <div className="flex justify-between pt-1 font-bold">
               <span>Total{o.payment === 'CliQ' ? ' · CliQ' : ' · cash'}</span>

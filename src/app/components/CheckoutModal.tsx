@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Loader2, X } from 'lucide-react'
 import { useStore } from '../store'
-import { formatPrice } from '../data/products'
+import { formatDelivery, formatPrice } from '../data/products'
 import { jordanCities } from '../data/content'
 import { deliveryFeeFor, ordersReady } from '../data/config'
 import { placeOrder } from '../data/orders'
@@ -30,7 +30,7 @@ export function CheckoutModal() {
   }, [checkoutOpen])
 
   if (!checkoutOpen) return null
-  const delivery = deliveryFeeFor(city)
+  const delivery = deliveryFeeFor(city, subtotal)
 
   const close = () => {
     if (saving) return
@@ -121,7 +121,7 @@ export function CheckoutModal() {
               </div>
               <div className="flex justify-between">
                 <span className="text-clix-muted">Delivery to {city}</span>
-                <span className="font-semibold">{formatPrice(delivery)}</span>
+                <span className={`font-semibold ${delivery === 0 ? 'text-clix-purple' : ''}`}>{delivery === 0 ? 'Free 🎉' : formatPrice(delivery)}</span>
               </div>
             </div>
             <div className="flex justify-between border-t border-clix-line pt-3 text-lg font-bold">

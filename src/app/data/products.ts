@@ -193,6 +193,8 @@ export const products: Product[] = [
 
 export const getProduct = (id: string) => products.find((p) => p.id === id)
 export const formatPrice = (n: number) => `JD ${n % 1 === 0 ? n : n.toFixed(2)}`
+/** Delivery fee as shown to customers: "Free" when it is 0 */
+export const formatDelivery = (n: number) => (Number(n) === 0 ? 'Free' : formatPrice(Number(n)))
 
 /** Amount saved per item, or 0 if the product isn't discounted */
 export const savingOf = (p: Product) => (p.compareAt && p.compareAt > p.price ? p.compareAt - p.price : 0)

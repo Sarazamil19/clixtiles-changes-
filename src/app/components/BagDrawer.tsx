@@ -2,7 +2,7 @@ import { Lock, Minus, Plus, ShoppingBag, X } from 'lucide-react'
 import { ImageWithFallback } from './figma/ImageWithFallback'
 import { img } from '../data/images'
 import { formatPrice, products, savingOf } from '../data/products'
-import { DEFAULT_DELIVERY_FEE, DELIVERY_FEES, whatsappLink } from '../data/config'
+import { DEFAULT_DELIVERY_FEE, DELIVERY_FEES, FREE_DELIVERY_FROM, freeDeliveryApplies, whatsappLink } from '../data/config'
 import { useStore } from '../store'
 import { WhatsAppIcon } from './WhatsAppIcon'
 
@@ -18,6 +18,8 @@ export function BagDrawer() {
   // Sets that aren't in the bag yet
   const addOns = products.filter((p) => !bag.some((l) => l.product.id === p.id))
   const aqaba = DELIVERY_FEES.Aqaba
+  const freeDelivery = freeDeliveryApplies(subtotal)
+  const toFree = FREE_DELIVERY_FROM - subtotal
 
   return (
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Your bag">
@@ -106,12 +108,26 @@ export function BagDrawer() {
             <div className="space-y-2.5 rounded-t-3xl bg-white px-5 pt-5 pb-8 md:rounded-none md:px-8 md:pt-6">
               <Row label="Items" value={formatPrice(subtotal + saved)} />
               {saved > 0 && <Row label="You save" value={formatPrice(saved)} accent />}
-              <Row label="Delivery" value={`${formatPrice(DEFAULT_DELIVERY_FEE)}${aqaba ? ` · Aqaba ${formatPrice(aqaba)}` : ''}`} />
+              <Row label="Delivery" value={freeDelivery ? 'Free 🎉' : `${formatPrice(DEFAULT_DELIVERY_FEE)}${aqaba ? ` · Aqaba ${formatPrice(aqaba)}` : ''}`} accent={freeDelivery} />
               <div className="flex justify-between pt-1 text-lg font-bold md:text-[22px]">
                 <span>Subtotal</span>
                 <span>{formatPrice(subtotal)}</span>
               </div>
-              <p className="text-xs text-clix-muted">Delivery is added at checkout once you choose your city.</p>
+              {FREE_DELIVERY_FROM > 0 && (
+                <div className="rounded-xl bg-clix-base px-3.5 py-2.5 text-[13px] font-semibold">
+                  {freeDelivery ? (
+                    <span>🎉 You’ve unlocked free delivery!</span>
+                  ) : (
+                    <span>
+                      Add <span className="text-clix-purple">{formatPrice(toFree)}</span> more for free delivery 🚚
+                    </span>
+                  )}
+                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white">
+                    <div className="h-full rounded-full bg-clix-purple transition-all" style={{ width: `${Math.min(100, (subtotal / FREE_DELIVERY_FROM) * 100)}%` }} />
+                  </div>
+                </div>
+              )}
+              {!freeDelivery && <p className="text-xs text-clix-muted">Delivery is added at checkout once you choose your city.</p>}
               <button
                 onClick={() => {
                   setBagOpen(false)

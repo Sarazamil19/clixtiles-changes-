@@ -17,7 +17,7 @@ import {
   SUPABASE_ANON_KEY,
   SUPABASE_URL,
 } from './config'
-import { formatPrice, type Product } from './products'
+import { formatDelivery, formatPrice, type Product } from './products'
 
 export const STATUSES = ['new', 'confirmed', 'out_for_delivery', 'delivered'] as const
 export type OrderStatus = (typeof STATUSES)[number]
@@ -123,7 +123,7 @@ export async function placeOrder(details: NewOrder, bag: { product: Product; qty
   }))
   const subtotal = items.reduce((n, i) => n + i.qty * i.price, 0)
   const savings = items.reduce((n, i) => n + (i.compareAt ? (i.compareAt - i.price) * i.qty : 0), 0)
-  const delivery_fee = deliveryFeeFor(details.city)
+  const delivery_fee = deliveryFeeFor(details.city, subtotal)
   const order = {
     id: newId(),
     order_number: newOrderNumber(),
@@ -208,7 +208,7 @@ async function emailOwner(o: Omit<Order, 'created_at'>) {
     items: itemLines(o.items),
     items_html: itemsHtml(o.items),
     subtotal: formatPrice(o.subtotal),
-    delivery: formatPrice(o.delivery_fee),
+    delivery: formatDelivery(o.delivery_fee),
     total: formatPrice(o.total),
   })
 }
@@ -306,7 +306,7 @@ export async function emailCustomerConfirmed(o: Order) {
     items: itemLines(o.items),
     items_html: itemsHtml(o.items),
     subtotal: formatPrice(Number(o.subtotal)),
-    delivery: formatPrice(Number(o.delivery_fee ?? 0)),
+    delivery: formatDelivery(Number(o.delivery_fee ?? 0)),
     total: formatPrice(orderTotal(o)),
     payment: o.payment,
     cliq_note:

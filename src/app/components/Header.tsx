@@ -13,9 +13,11 @@ const links: { label: string; route: Route }[] = [
 export function AnnouncementBar() {
   return (
     <div className="bg-clix-purple px-4 py-2 text-center text-[11px] font-semibold text-white md:text-[13px]">
-      Same-day delivery
+      🎁 Limited offer: free delivery on orders over JD 40
       <span className="mx-2 opacity-50">·</span>
-      <span className="opacity-90">Cash on delivery or CliQ</span>
+      <span className="opacity-90">Same-day delivery</span>
+      <span className="mx-2 hidden opacity-50 md:inline">·</span>
+      <span className="hidden opacity-90 md:inline">Cash on delivery or CliQ</span>
       <span className="mx-2 hidden opacity-50 md:inline">·</span>
       <span className="hidden opacity-90 md:inline">Made by a mom, loved by families</span>
     </div>

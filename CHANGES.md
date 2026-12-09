@@ -245,3 +245,7 @@ The source repo `Sarazamil19/clix-tiles` was empty, so every file in this update
 ## Update 14 — Floating WhatsApp button
 - Small green chat button (bottom-right) on home, shop and product pages for questions. On a product page the message names the product. Hidden on the order page, the bag and checkout.
 - New file: `src/app/components/WhatsAppButton.tsx`; `App.tsx` renders it.
+
+## Update 15 — Free delivery over JD 40 (limited offer)
+- `FREE_DELIVERY_FROM = 40` in config.ts (set to 0 to end the offer). Orders with items worth JD 40 or more get JD 0 delivery.
+- Top bar, bag (progress bar "Add JD X more for free delivery"), checkout, product page, order page, admin and emails show "Free".
