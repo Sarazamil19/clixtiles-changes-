@@ -237,3 +237,7 @@ The source repo `Sarazamil19/clix-tiles` was empty, so every file in this update
 
 ## Update 12 — Shareable shop links
 - Links like `#shop`, `#shop/plates` and `#product/<id>` now open that page directly (used by the Meta ads), and the address bar updates as you browse the shop.
+
+## Update 13 — Shop page tidy-up
+- "Mix & match your own collection" banner moved below all the products (full width).
+- Removed the delivery / payment / certified-safe box from the Shop page.
