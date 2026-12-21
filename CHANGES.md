@@ -264,3 +264,8 @@ The source repo `Sarazamil19/clix-tiles` was empty, so every file in this update
 - Price circles: main line in the exact centre, small lines close above and below. On computers next to the button (bundle: top-right of the photo); on phones where the photo meets the panel.
 - Prices on the slides are written "59 JD" (number first).
 - New images: bundle-pedestal.jpg, base-plates-castle-clean.jpg, boy-car-track-wall.jpg. The old single bundle banner section was removed.
+
+## Update 19 — Car track price + gift wrapping
+- 59 Pcs Car Track now JD 47 (was JD 59) — `products.ts`.
+- Optional **gift wrapping (+JD 2 per order)** at checkout. `GIFT_WRAP_PRICE` in config.ts (set to 0 to hide it). It doesn't count towards the JD 40 free-delivery total.
+- Saved as an extra line "Gift wrapping 🎁" in the order, so it shows on the order page, the dashboard (with a red "🎁 Gift wrap" tag) and in the emails. No database change needed.

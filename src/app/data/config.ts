@@ -28,6 +28,13 @@ export const freeDeliveryApplies = (subtotal: number) => FREE_DELIVERY_FROM > 0 
 export const deliveryFeeFor = (city: string, subtotal = 0) =>
   freeDeliveryApplies(subtotal) ? 0 : DELIVERY_FEES[city] ?? DEFAULT_DELIVERY_FEE
 
+/* ---------------- Gift wrapping ----------------
+ * Optional at checkout, charged once per order (JD). Set to 0 to hide the option.
+ * Doesn't count towards the free-delivery total.
+ */
+export const GIFT_WRAP_PRICE = 2
+export const GIFT_WRAP_ID = 'gift-wrap'
+
 /* ---------------- CliQ ---------------- */
 export const CLIQ_ALIAS = 'saraalzami'
 export const CLIQ_NAME = 'Sara Alzamil' // the name customers see in their bank app

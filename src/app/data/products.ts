@@ -102,7 +102,7 @@ export const products: Product[] = [
   {
     id: 'car-track-65',
     name: '59 Pcs Car Track',
-    price: 52,
+    price: 47,
     compareAt: 59,
     category: 'building',
     tags: ['car-track'],

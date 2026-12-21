@@ -1,9 +1,9 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Loader2, X } from 'lucide-react'
+import { Check, Gift, Loader2, X } from 'lucide-react'
 import { useStore } from '../store'
 import { formatDelivery, formatPrice } from '../data/products'
 import { jordanCities } from '../data/content'
-import { deliveryFeeFor, ordersReady } from '../data/config'
+import { deliveryFeeFor, GIFT_WRAP_PRICE, ordersReady } from '../data/config'
 import { placeOrder } from '../data/orders'
 import { track } from '../data/pixel'
 
@@ -20,6 +20,7 @@ export function CheckoutModal() {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [city, setCity] = useState('Amman')
+  const [giftWrap, setGiftWrap] = useState(false)
 
   // Meta Pixel: checkout opened
   useEffect(() => {
@@ -31,6 +32,8 @@ export function CheckoutModal() {
 
   if (!checkoutOpen) return null
   const delivery = deliveryFeeFor(city, subtotal)
+  const wrapFee = giftWrap && GIFT_WRAP_PRICE > 0 ? GIFT_WRAP_PRICE : 0
+  const total = subtotal + wrapFee + delivery
 
   const close = () => {
     if (saving) return
@@ -52,6 +55,7 @@ export function CheckoutModal() {
       const order = await placeOrder(
         { customer_name: text('name'), phone: text('phone'), customer_email: text('email') || null, city: text('city'), address: text('address'), notes: text('notes'), payment },
         bag,
+        giftWrap,
       )
       // Meta Pixel: a real order — this is what the ads learn from
       track('Purchase', {
@@ -62,6 +66,7 @@ export function CheckoutModal() {
         currency: 'JOD',
       })
       clearBag()
+      setGiftWrap(false)
       setCheckoutOpen(false)
       go({ page: 'order', id: order.id })
     } catch {
@@ -96,6 +101,26 @@ export function CheckoutModal() {
             <input name="address" required maxLength={300} placeholder="Area, street, building" className={field} autoComplete="street-address" />
             <textarea name="notes" maxLength={500} placeholder="Notes (optional)" rows={2} className={field} />
 
+            {GIFT_WRAP_PRICE > 0 && (
+              <label
+                className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 ${giftWrap ? 'border-clix-red bg-clix-red/5' : 'border-clix-line bg-white'}`}
+              >
+                <input type="checkbox" className="sr-only" checked={giftWrap} onChange={(e) => setGiftWrap(e.target.checked)} />
+                <span
+                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-2 ${giftWrap ? 'border-clix-red bg-clix-red text-white' : 'border-clix-line bg-white'}`}
+                  aria-hidden
+                >
+                  {giftWrap && <Check size={16} strokeWidth={3} />}
+                </span>
+                <Gift size={22} className="shrink-0 text-clix-red" />
+                <span className="flex-1 text-sm">
+                  <span className="block font-bold">Gift-wrap my order</span>
+                  <span className="text-clix-muted">Wrapped and ready to give 🎁</span>
+                </span>
+                <span className="text-sm font-bold text-clix-red">+{formatPrice(GIFT_WRAP_PRICE)}</span>
+              </label>
+            )}
+
             <fieldset className="pt-2">
               <legend className="mb-2 text-sm font-bold">Payment</legend>
               <div className="grid grid-cols-2 gap-2">
@@ -119,6 +144,12 @@ export function CheckoutModal() {
                 <span className="text-clix-muted">Subtotal</span>
                 <span className="font-semibold">{formatPrice(subtotal)}</span>
               </div>
+              {wrapFee > 0 && (
+                <div className="flex justify-between">
+                  <span className="text-clix-muted">Gift wrapping</span>
+                  <span className="font-semibold">{formatPrice(wrapFee)}</span>
+                </div>
+              )}
               <div className="flex justify-between">
                 <span className="text-clix-muted">Delivery to {city}</span>
                 <span className={`font-semibold ${delivery === 0 ? 'text-clix-purple' : ''}`}>{delivery === 0 ? 'Free 🎉' : formatPrice(delivery)}</span>
@@ -126,7 +157,7 @@ export function CheckoutModal() {
             </div>
             <div className="flex justify-between border-t border-clix-line pt-3 text-lg font-bold">
               <span>Total</span>
-              <span>{formatPrice(subtotal + delivery)}</span>
+              <span>{formatPrice(total)}</span>
             </div>
             {error && <p className="rounded-xl bg-clix-red/10 px-4 py-3 text-sm font-semibold text-clix-red">{error}</p>}
             <button
@@ -134,7 +165,7 @@ export function CheckoutModal() {
               className="flex w-full items-center justify-center gap-2 rounded-full bg-clix-purple py-4 font-bold text-white disabled:opacity-50"
             >
               {saving && <Loader2 size={18} className="animate-spin" />}
-              {saving ? 'Placing your order…' : `Place order · ${formatPrice(subtotal + delivery)}`}
+              {saving ? 'Placing your order…' : `Place order · ${formatPrice(total)}`}
             </button>
           </form>
       </div>

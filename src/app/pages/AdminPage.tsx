@@ -4,7 +4,7 @@ import { Logo } from '../components/Logo'
 import { useStore } from '../store'
 import { WhatsAppIcon } from '../components/WhatsAppIcon'
 import { formatDelivery, formatPrice } from '../data/products'
-import { customerEmailsReady, ordersReady } from '../data/config'
+import { customerEmailsReady, GIFT_WRAP_ID, ordersReady } from '../data/config'
 import {
   currentSession,
   emailCustomerConfirmed,
@@ -277,7 +277,8 @@ function OrderRow({ order: o, onStatus, onEmail }: { order: Order; onStatus: (s:
     setSending(false)
   }
   const date = new Date(o.created_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })
-  const count = o.items.reduce((n, i) => n + i.qty, 0)
+  const count = o.items.filter((i) => i.id !== GIFT_WRAP_ID).reduce((n, i) => n + i.qty, 0)
+  const wrapped = o.items.some((i) => i.id === GIFT_WRAP_ID)
 
   return (
     <article className="rounded-2xl bg-white">
@@ -290,6 +291,7 @@ function OrderRow({ order: o, onStatus, onEmail }: { order: Order; onStatus: (s:
             </p>
             <p className="text-xs text-clix-muted md:text-sm">
               {o.order_number} · {date} · {count} item{count === 1 ? '' : 's'}
+              {wrapped && <span className="ml-1.5 rounded-full bg-clix-red px-2 py-0.5 text-xs font-bold text-white">🎁 Gift wrap</span>}
             </p>
           </div>
         </button>

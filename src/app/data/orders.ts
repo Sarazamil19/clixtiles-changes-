@@ -13,6 +13,8 @@ import {
   EMAILJS_PUBLIC_KEY,
   EMAILJS_SERVICE_ID,
   EMAILJS_TEMPLATE_ID,
+  GIFT_WRAP_ID,
+  GIFT_WRAP_PRICE,
   ORDER_EMAIL,
   SUPABASE_ANON_KEY,
   SUPABASE_URL,
@@ -113,7 +115,7 @@ function newOrderNumber() {
 
 /* ---------------- customers ---------------- */
 
-export async function placeOrder(details: NewOrder, bag: { product: Product; qty: number }[]) {
+export async function placeOrder(details: NewOrder, bag: { product: Product; qty: number }[], giftWrap = false) {
   const items: OrderItem[] = bag.map(({ product, qty }) => ({
     id: product.id,
     name: product.name,
@@ -121,9 +123,12 @@ export async function placeOrder(details: NewOrder, bag: { product: Product; qty
     price: product.price,
     ...(product.compareAt ? { compareAt: product.compareAt } : {}),
   }))
+  // Free delivery is based on the products only, not the gift wrapping
+  const productsTotal = items.reduce((n, i) => n + i.qty * i.price, 0)
+  if (giftWrap && GIFT_WRAP_PRICE > 0) items.push({ id: GIFT_WRAP_ID, name: 'Gift wrapping 🎁', qty: 1, price: GIFT_WRAP_PRICE })
   const subtotal = items.reduce((n, i) => n + i.qty * i.price, 0)
   const savings = items.reduce((n, i) => n + (i.compareAt ? (i.compareAt - i.price) * i.qty : 0), 0)
-  const delivery_fee = deliveryFeeFor(details.city, subtotal)
+  const delivery_fee = deliveryFeeFor(details.city, productsTotal)
   const order = {
     id: newId(),
     order_number: newOrderNumber(),
