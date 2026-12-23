@@ -269,3 +269,8 @@ The source repo `Sarazamil19/clix-tiles` was empty, so every file in this update
 - 59 Pcs Car Track now JD 47 after discount (was JD 52; crossed-out price stays JD 59) — `products.ts`.
 - Optional **gift wrapping (+JD 2 per order)** at checkout. `GIFT_WRAP_PRICE` in config.ts (set to 0 to hide it). It doesn't count towards the JD 40 free-delivery total.
 - Saved as an extra line "Gift wrapping 🎁" in the order, so it shows on the order page, the dashboard (with a red "🎁 Gift wrap" tag) and in the emails. No database change needed.
+
+## Update 20 — Which ad brought each order
+- New `src/app/data/adSource.ts`: when someone opens the site from an ad, it remembers the ad (from the utm_content tag in the link, kept 7 days).
+- `orders.ts`: each order's notes get "[From ad: Gift reel]" (or the ad's name), so it shows in the dashboard and the new-order email.
+- `store.tsx`: links like `#shop?utm_…` now open the shop correctly.

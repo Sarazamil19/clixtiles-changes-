@@ -50,7 +50,7 @@ function loadBag(): { id: string; qty: number }[] {
 
 /** Pages that have their own link, so they can be bookmarked or shared */
 function routeFromHash(): Route | null {
-  const h = window.location.hash.replace(/^#\/?/, '')
+  const h = window.location.hash.replace(/^#\/?/, '').split('?')[0] // ignore ?utm_… tags after the page name
   if (h === 'admin') return { page: 'admin' }
   const m = h.match(/^order\/([0-9a-f-]{36})$/i)
   if (m) return { page: 'order', id: m[1] }

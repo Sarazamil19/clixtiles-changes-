@@ -20,6 +20,7 @@ import {
   SUPABASE_URL,
 } from './config'
 import { formatDelivery, formatPrice, type Product } from './products'
+import { adSource } from './adSource'
 
 export const STATUSES = ['new', 'confirmed', 'out_for_delivery', 'delivered'] as const
 export type OrderStatus = (typeof STATUSES)[number]
@@ -115,6 +116,14 @@ function newOrderNumber() {
 
 /* ---------------- customers ---------------- */
 
+/** Adds "[From ad: …]" to the order notes, so the dashboard and email show which ad brought the order */
+function withAdSource(notes: string | null) {
+  const ad = adSource()
+  const tag = ad ? `[From ad: ${ad}]` : ''
+  const text = [notes?.trim(), tag].filter(Boolean).join(' ')
+  return text ? text.slice(0, 500) : null
+}
+
 export async function placeOrder(details: NewOrder, bag: { product: Product; qty: number }[], giftWrap = false) {
   const items: OrderItem[] = bag.map(({ product, qty }) => ({
     id: product.id,
@@ -135,7 +144,7 @@ export async function placeOrder(details: NewOrder, bag: { product: Product; qty
     status: 'new' as const,
     ...details,
     customer_email: details.customer_email || null,
-    notes: details.notes || null,
+    notes: withAdSource(details.notes),
     items,
     subtotal,
     savings,
